@@ -41,6 +41,42 @@ const AREA_BGM_SRCS = [
 const EXPLOSION_SOUND_SRC = "BGM/効果音/Explosion.mp3";
 const BOMB_FUSE_DURATION = 3000;
 const ENEMY_BOMB_FUSE_DURATION = 1500;
+const JKTANK_FIRE_DELAY = 500;
+const JKTANK_FIRE_COOLDOWN = 2200;
+const JKTANK_SHELL_SPEED = 210;
+const JKTANK_TURN_WAIT = 200;
+const JK_SOLDIER_FIRE_DELAY = 100;
+const JK_SOLDIER_FIRE_RECOVER = 500;
+const JK_SOLDIER_FIRE_COOLDOWN = 1500;
+const JK_SOLDIER_BULLET_SPEED = 260;
+const JK_FIRE_BREATH_COOLDOWN = 5000;
+const JK_FIRE_BREATH_DURATION = 3000;
+const JK_FIRE_BREATH_INTERVAL = 120;
+const JK_FIRE_BREATH_RANGE = 3;
+const WATCHTOWER_ALERT_RADIUS = TILE * 5;
+const CASTLE_SUMMON_INTERVAL = 3000;
+const CASTLE_MAX_KARAMBITS = 6;
+const TEUTONIC_BREAK_WAIT = 200;
+const PIKACHU_SPARK_WINDUP = 360;
+const PIKACHU_SPARK_DURATION = 2000;
+const PIKACHU_SPARK_COOLDOWN = 4700;
+const SHELL_WAKE_DURATION = 1000;
+const DRONE_AIR_DURATION = 5200;
+const DRONE_LANDED_DURATION = 13000;
+const DRONE_FIRE_COOLDOWN = 1500;
+const DRONE_BULLET_SPEED = 260;
+const GUARD_BOT_FIRE_DELAY = 250;
+const GUARD_BOT_FIRE_COOLDOWN = 1800;
+const GUARD_BOT_BULLET_SPEED = 240;
+const CHANGE_BOT_SIGHT_RANGE = 6;
+const CHANGE_BOT_TRANSFORM_DELAY = 450;
+const ESCAPE_BOT_CHILD_COOLDOWN = 700;
+const ESCAPE_SHOOTER_FIRE_COOLDOWN = 1600;
+const ESCAPE_SHOOTER_BULLET_SPEED = 230;
+const HQ_SUMMON_INTERVAL = 5000;
+const HQ_MAX_JK_SOLDIERS = 4;
+const ENEMY_HIT_COOLDOWN = 900;
+const BUBBLE_SPLIT_SPAWN_COOLDOWN = 700;
 
 const touchState = {
   up: false,
@@ -188,10 +224,42 @@ const ENEMY_TYPES = [
   "kedama",
   "tepodon",
   "jksoldier",
+  "jktank",
+  "crab",
+  "pikachu",
+  "bubble",
+  "shell",
+  "drone",
+  "jkfire",
+  "karambit",
+  "watchtower",
+  "castle",
+  "teutonic",
+  "guardbot",
+  "sparkrover",
+  "changebot",
+  "escapebot",
+  "hq",
 ];
 
 const JK_SOLDIER_DISPLAY = { width: 43, height: 58 };
-const JK_SOLDIER_BODY = { width: 28, height: 36, offsetX: 34, offsetY: 76 };
+const JK_SOLDIER_FIRE_DISPLAY = {
+  front: { width: 43, height: 58 },
+  back: { width: 43, height: 58 },
+  side: { width: 87, height: 58 },
+};
+const JK_SOLDIER_BODY = { width: 18, height: 18, offsetX: 39, offsetY: 88 };
+const JK_SOLDIER_FIRE_SIDE_BODY = { width: 18, height: 18, offsetX: 87, offsetY: 88 };
+const JK_TANK_DISPLAY = {
+  front: { width: 58, height: 68 },
+  back: { width: 58, height: 65 },
+  side: { width: 72, height: 72 },
+};
+const JK_TANK_BODY = { width: 12, height: 12 };
+const JK_FIRE_DISPLAY = { width: 48, height: 64 };
+const JK_FIRE_BODY = { width: 18, height: 18, offsetX: 39, offsetY: 104 };
+const WATCHTOWER_BODY = { width: 28, height: 24 };
+const CASTLE_BODY = { width: TILE * 3, height: TILE * 3 };
 
 const AREAS = [
   { id: "standard", name: "STANDARD", floor: 0x15284b, floor2: 0x192f57, line: 0x24416d, solid: 0x3e5d8c, solid2: 0x5879a8, brick: 0xc16b3e, brickDark: 0x6c3428 },
@@ -204,24 +272,24 @@ const AREAS = [
 const STAGES = [
   { name: "FIRST SPARK", walls: 0.46, enemies: [3, 0, 0, 0, 0, 0, 0, 0], speed: 72, fuse: 1800 },
   { name: "CROSS FIRE", walls: 0.49, enemies: [2, 1, 0, 0, 0, 0, 0, 0], speed: 75, fuse: 1760 },
-  { name: "RED PURSUIT", walls: 0.51, enemies: [2, 1, 0, 1, 0, 0, 0, 0], speed: 78, fuse: 1720 },
-  { name: "STANDARD EXIT", walls: 0.53, enemies: [1, 2, 1, 0, 0, 0, 1, 0], speed: 81, fuse: 1680 },
-  { name: "BEACH PATROL", walls: 0.54, enemies: [1, 1, 1, 1, 0, 0, 0, 0], speed: 84, fuse: 1640 },
-  { name: "TIDE HUNTER", walls: 0.55, enemies: [1, 2, 1, 1, 1, 0, 0, 0], speed: 87, fuse: 1600 },
-  { name: "ROCKET SHORE", walls: 0.56, enemies: [0, 0, 0, 0, 0, 0, 0, 3], speed: 90, fuse: 1560 },
-  { name: "COAST STORM", walls: 0.57, enemies: [1, 2, 1, 2, 1, 1, 0, 0], speed: 93, fuse: 1520 },
-  { name: "HOUSE BLOCK", walls: 0.58, enemies: [1, 2, 2, 1, 1, 1, 0, 0, 1], speed: 96, fuse: 1480 },
-  { name: "TOWER FUSE", walls: 0.59, enemies: [1, 1, 2, 2, 1, 1, 1, 0], speed: 99, fuse: 1440 },
-  { name: "SKYLINE BLAST", walls: 0.60, enemies: [1, 2, 2, 1, 2, 1, 1, 1], speed: 102, fuse: 1400 },
-  { name: "STEEL CORE", walls: 0.61, enemies: [1, 2, 2, 2, 1, 2, 1, 1], speed: 105, fuse: 1360 },
-  { name: "FOREST LINE", walls: 0.62, enemies: [1, 2, 2, 1, 2, 2, 1, 1], speed: 108, fuse: 1320 },
-  { name: "MOSS PRESS", walls: 0.63, enemies: [1, 2, 2, 2, 2, 2, 1, 1], speed: 111, fuse: 1280 },
-  { name: "FOREST ALARM", walls: 0.64, enemies: [1, 3, 2, 2, 2, 2, 2, 1], speed: 114, fuse: 1240 },
-  { name: "ROOT HEART", walls: 0.65, enemies: [1, 3, 2, 2, 2, 3, 2, 1], speed: 117, fuse: 1200 },
-  { name: "HULL GATE", walls: 0.66, enemies: [1, 3, 2, 2, 2, 2, 2, 2], speed: 120, fuse: 1180 },
-  { name: "AIRLOCK", walls: 0.67, enemies: [1, 3, 3, 2, 2, 2, 2, 2], speed: 123, fuse: 1160 },
-  { name: "SHIP REACTOR", walls: 0.68, enemies: [1, 3, 3, 2, 3, 2, 2, 2], speed: 126, fuse: 1140 },
-  { name: "FINAL BRIDGE", walls: 0.69, enemies: [1, 4, 3, 2, 3, 3, 3, 2], speed: 130, fuse: 1120 },
+  { name: "RED PURSUIT", walls: 0.51, enemies: [0, 0, 0, 0, 0, 3, 0, 0], speed: 78, fuse: 1720 },
+  { name: "STANDARD EXIT", walls: 0.53, enemies: [0, 2, 0, 2, 0, 0, 0, 0], speed: 81, fuse: 1680 },
+  { name: "BEACH PATROL", walls: 0.54, enemies: [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2], speed: 84, fuse: 1640 },
+  { name: "TIDE HUNTER", walls: 0.55, enemies: [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], speed: 87, fuse: 1600 },
+  { name: "ROCKET SHORE", walls: 0.56, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 2], speed: 90, fuse: 1560 },
+  { name: "COAST STORM", walls: 0.57, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0], speed: 93, fuse: 1520 },
+  { name: "HOUSE BLOCK", walls: 0.58, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 4, 0], speed: 96, fuse: 1480 },
+  { name: "TOWER FUSE", walls: 0.59, enemies: [0, 0, 2, 0, 0, 0, 0, 0, 0, 3], speed: 99, fuse: 1440 },
+  { name: "SKYLINE BLAST", walls: 0.60, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 2], speed: 102, fuse: 1400 },
+  { name: "STEEL CORE", walls: 0.61, enemies: [0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], speed: 105, fuse: 1360 },
+  { name: "FOREST LINE", walls: 0.62, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 0, 1], speed: 108, fuse: 1320 },
+  { name: "MOSS PRESS", walls: 0.63, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 0, 2], speed: 111, fuse: 1280 },
+  { name: "FOREST ALARM", walls: 0.64, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 1], speed: 114, fuse: 1240 },
+  { name: "ROOT HEART", walls: 0.65, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 2], speed: 117, fuse: 1200 },
+  { name: "HULL GATE", walls: 0.66, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 1, 1, 1], speed: 120, fuse: 1180 },
+  { name: "AIRLOCK", walls: 0.67, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 2, 1], speed: 123, fuse: 1160 },
+  { name: "SHIP REACTOR", walls: 0.68, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 1, 1, 1], speed: 126, fuse: 1140 },
+  { name: "FINAL BRIDGE", walls: 0.69, enemies: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 2, 1], speed: 130, fuse: 1120 },
 ];
 
 const UPGRADE_RARITIES = {
@@ -287,14 +355,36 @@ class BlastGame extends Phaser.Scene {
 
   preload() {
     const jkSoldierSource =
-      window.JK_SOLDIER_SPRITESHEET_SRC || "assets/enemies/jksoldier-walk.png";
+      window.JK_SOLDIER_SPRITESHEET_SRC || "assets/jksolder/jksoldier-walk.png";
     this.load.spritesheet("enemy-jksoldier", jkSoldierSource, {
       frameWidth: 96,
       frameHeight: 128,
     });
+    this.load.image(
+      "enemy-jksoldier-fire-front",
+      window.JK_SOLDIER_FIRE_FRONT_SRC || "assets/jksolder/fire-front-frame.png",
+    );
+    this.load.image(
+      "enemy-jksoldier-fire-back",
+      window.JK_SOLDIER_FIRE_BACK_SRC || "assets/jksolder/fire-back-frame.png",
+    );
+    this.load.image(
+      "enemy-jksoldier-fire-side",
+      window.JK_SOLDIER_FIRE_SIDE_SRC || "assets/jksolder/fire-side-frame.png",
+    );
+    this.load.image("enemy-jktank-front", window.JKTANK_FRONT_SRC || "assets/jktank/正面.png");
+    this.load.image("enemy-jktank-back", window.JKTANK_BACK_SRC || "assets/jktank/後.png");
+    this.load.image("enemy-jktank-side", window.JKTANK_SIDE_SRC || "assets/jktank/横.png");
+    this.load.image("enemy-jkfire-front-1", window.JK_FIRE_FRONT_1_SRC || "assets/jkfire-normalized/front-1.png");
+    this.load.image("enemy-jkfire-front-2", window.JK_FIRE_FRONT_2_SRC || "assets/jkfire-normalized/front-2.png");
+    this.load.image("enemy-jkfire-back-1", window.JK_FIRE_BACK_1_SRC || "assets/jkfire-normalized/back-1.png");
+    this.load.image("enemy-jkfire-back-2", window.JK_FIRE_BACK_2_SRC || "assets/jkfire-normalized/back-2.png");
+    this.load.image("enemy-jkfire-side-1", window.JK_FIRE_SIDE_1_SRC || "assets/jkfire-normalized/side-1.png");
+    this.load.image("enemy-jkfire-side-2", window.JK_FIRE_SIDE_2_SRC || "assets/jkfire-normalized/side-2.png");
   }
 
   create() {
+    window.__superKomatsuScene = this;
     document.querySelector("#loading-message")?.remove();
     this.createTextures();
     this.createSpriteAnimations();
@@ -310,6 +400,13 @@ class BlastGame extends Phaser.Scene {
       const graphics = this.make.graphics({ x: 0, y: 0, add: false });
       draw(graphics);
       graphics.generateTexture(key, TILE, TILE);
+      graphics.destroy();
+    };
+    const makeSized = (key, width, height, draw) => {
+      if (this.textures.exists(key)) return;
+      const graphics = this.make.graphics({ x: 0, y: 0, add: false });
+      draw(graphics);
+      graphics.generateTexture(key, width, height);
       graphics.destroy();
     };
 
@@ -489,6 +586,291 @@ class BlastGame extends Phaser.Scene {
     enemyTexture("enemy-chaser", 0xff4d6d, 0x35101b, 0x9e1837);
     enemyTexture("enemy-ghost", 0xa879ff, 0x1b1234, 0x683cad);
 
+    make("enemy-crab", (g) => {
+      g.fillStyle(0x0b1326, 0.78).fillEllipse(22, 36, 34, 8);
+      g.fillStyle(0xe5503f).fillEllipse(22, 24, 28, 23);
+      g.fillStyle(0xff7a5b).fillEllipse(16, 21, 9, 10).fillEllipse(28, 21, 9, 10);
+      g.fillStyle(0xffffff).fillCircle(17, 16, 5).fillCircle(27, 16, 5);
+      g.fillStyle(0x1a1020).fillCircle(17, 17, 2).fillCircle(27, 17, 2);
+      g.lineStyle(3, 0x9e2c27);
+      g.strokeLineShape(new Phaser.Geom.Line(8, 24, 1, 18));
+      g.strokeLineShape(new Phaser.Geom.Line(36, 24, 43, 18));
+      g.fillStyle(0xff7a5b).fillCircle(1, 17, 5).fillCircle(43, 17, 5);
+      g.lineStyle(3, 0x8b2a24);
+      g.strokeLineShape(new Phaser.Geom.Line(10, 31, 2, 36));
+      g.strokeLineShape(new Phaser.Geom.Line(16, 34, 10, 40));
+      g.strokeLineShape(new Phaser.Geom.Line(28, 34, 34, 40));
+      g.strokeLineShape(new Phaser.Geom.Line(34, 31, 42, 36));
+    });
+
+    make("enemy-pikachu", (g) => {
+      g.fillStyle(0x0b1326, 0.75).fillEllipse(22, 36, 32, 8);
+      g.fillStyle(0xf4c431).fillRoundedRect(8, 12, 28, 25, 11);
+      g.fillStyle(0xf7d84a).fillCircle(15, 15, 8).fillCircle(29, 15, 8);
+      g.fillStyle(0x2b1e10).fillTriangle(11, 10, 8, 2, 17, 9);
+      g.fillTriangle(27, 9, 36, 2, 33, 10);
+      g.fillStyle(0xffffff).fillCircle(16, 22, 5).fillCircle(28, 22, 5);
+      g.fillStyle(0x211912).fillCircle(16, 23, 2).fillCircle(28, 23, 2);
+      g.fillStyle(0xff5a4c).fillCircle(12, 29, 4).fillCircle(32, 29, 4);
+      g.fillStyle(0x211912).fillRect(20, 29, 4, 2);
+      g.lineStyle(4, 0xf4c431);
+      g.strokeLineShape(new Phaser.Geom.Line(34, 27, 42, 22));
+      g.strokeLineShape(new Phaser.Geom.Line(42, 22, 37, 17));
+    });
+
+    make("enemy-bubble", (g) => {
+      g.fillStyle(0x0b1326, 0.6).fillEllipse(22, 37, 30, 7);
+      g.fillStyle(0x93f5ff, 0.72).fillCircle(22, 23, 16);
+      g.lineStyle(3, 0xd9ffff, 0.9).strokeCircle(22, 23, 16);
+      g.fillStyle(0xffffff, 0.95).fillCircle(16, 16, 4);
+      g.fillStyle(0xc9fbff, 0.75).fillCircle(29, 28, 5);
+    });
+
+    make("enemy-bubble-small", (g) => {
+      g.fillStyle(0x0b1326, 0.5).fillEllipse(22, 35, 23, 6);
+      g.fillStyle(0x93f5ff, 0.68).fillCircle(22, 23, 12);
+      g.lineStyle(3, 0xd9ffff, 0.9).strokeCircle(22, 23, 12);
+      g.fillStyle(0xffffff, 0.95).fillCircle(18, 18, 3);
+    });
+
+    make("enemy-shell-awake", (g) => {
+      g.fillStyle(0x0b1326, 0.55).fillEllipse(22, 36, 32, 8);
+      g.fillStyle(0xf6d7b0).fillEllipse(22, 24, 30, 25);
+      g.fillStyle(0xffe8cb).fillEllipse(22, 21, 24, 18);
+      g.lineStyle(2, 0xc7906a);
+      [9, 15, 22, 29, 35].forEach((x) => g.strokeLineShape(new Phaser.Geom.Line(22, 12, x, 32)));
+      g.fillStyle(0xffffff).fillCircle(17, 21, 5).fillCircle(27, 21, 5);
+      g.fillStyle(0x1a2440).fillCircle(17, 22, 2).fillCircle(27, 22, 2);
+      g.lineStyle(3, 0x8b5b36);
+      g.strokeLineShape(new Phaser.Geom.Line(13, 33, 7, 40));
+      g.strokeLineShape(new Phaser.Geom.Line(31, 33, 37, 40));
+      g.fillStyle(0xe8b186).fillCircle(22, 28, 4);
+    });
+
+    const droneAirTexture = (key, phase) =>
+      make(key, (g) => {
+        g.fillStyle(0x0b1326, 0.45).fillEllipse(22, 36, 30, 7);
+        g.fillStyle(0x2c3448).fillRoundedRect(10, 14, 24, 17, 7);
+        g.fillStyle(0x7d8ba4).fillRoundedRect(13, 11, 18, 20, 6);
+        g.fillStyle(0x35d9ff).fillRect(17, 17, 10, 5);
+        g.fillStyle(0x101626).fillRect(20, 31, 4, 5);
+        g.fillStyle(0xffd36b).fillRect(18, 35, 8, 3);
+        g.lineStyle(2, 0xa9bacf);
+        g.strokeLineShape(new Phaser.Geom.Line(12, 18, 3, 10));
+        g.strokeLineShape(new Phaser.Geom.Line(32, 18, 41, 10));
+        g.strokeLineShape(new Phaser.Geom.Line(12, 26, 3, 34));
+        g.strokeLineShape(new Phaser.Geom.Line(32, 26, 41, 34));
+        const blades = phase === 0
+          ? [
+              [3, 10, 13, 10],
+              [41, 10, 31, 10],
+              [3, 34, 13, 34],
+              [41, 34, 31, 34],
+            ]
+          : [
+              [8, 5, 8, 15],
+              [36, 5, 36, 15],
+              [8, 29, 8, 39],
+              [36, 29, 36, 39],
+            ];
+        g.lineStyle(4, 0xcfe8ff, 0.82);
+        blades.forEach(([x1, y1, x2, y2]) => g.strokeLineShape(new Phaser.Geom.Line(x1, y1, x2, y2)));
+        g.fillStyle(0xf4f7ff).fillCircle(8, 10, 3).fillCircle(36, 10, 3).fillCircle(8, 34, 3).fillCircle(36, 34, 3);
+      });
+
+    droneAirTexture("enemy-drone-air-1", 0);
+    droneAirTexture("enemy-drone-air-2", 1);
+
+    make("enemy-drone-landed", (g) => {
+      g.fillStyle(0x0b1326, 0.55).fillEllipse(22, 36, 30, 7);
+      g.fillStyle(0x273044).fillRoundedRect(9, 15, 26, 18, 7);
+      g.fillStyle(0x8d9bb8).fillRoundedRect(12, 12, 20, 20, 6);
+      g.fillStyle(0x35d9ff).fillRect(16, 18, 12, 5);
+      g.fillStyle(0x101626).fillRect(19, 31, 6, 5);
+      g.fillStyle(0xffd36b).fillRect(17, 35, 10, 3);
+      g.lineStyle(3, 0x5a6478);
+      g.strokeCircle(8, 12, 4).strokeCircle(36, 12, 4);
+      g.strokeCircle(8, 32, 4).strokeCircle(36, 32, 4);
+      g.fillStyle(0x5a6478).fillRect(4, 11, 8, 2).fillRect(32, 11, 8, 2);
+      g.fillRect(4, 31, 8, 2).fillRect(32, 31, 8, 2);
+      g.fillStyle(0xff4d6d).fillCircle(22, 24, 3);
+    });
+
+    make("enemy-guardbot", (g) => {
+      g.fillStyle(0x0b1326, 0.72).fillEllipse(22, 37, 34, 8);
+      g.fillStyle(0x1d2a44).fillRoundedRect(9, 9, 26, 28, 7);
+      g.fillStyle(0x5d6f88).fillRoundedRect(12, 7, 20, 28, 5);
+      g.fillStyle(0x35d9ff).fillRect(16, 15, 12, 6);
+      g.fillStyle(0x0b1427).fillRect(17, 17, 4, 3).fillRect(24, 17, 4, 3);
+      g.fillStyle(0xf4f7ff).fillRect(14, 25, 16, 4);
+      g.fillStyle(0x2f3b52).fillRect(7, 18, 6, 15).fillRect(32, 18, 6, 15);
+      g.fillStyle(0xff4d6d).fillRect(19, 2, 6, 6);
+      g.fillStyle(0x101626).fillRect(13, 35, 7, 6).fillRect(25, 35, 7, 6);
+    });
+
+    make("enemy-hq", (g) => {
+      g.fillStyle(0x0b1326, 0.72).fillEllipse(22, 37, 38, 8);
+      g.fillStyle(0x2e3d2d).fillRoundedRect(5, 14, 34, 20, 5);
+      g.fillStyle(0x526c3f).fillRoundedRect(8, 10, 28, 22, 4);
+      g.fillStyle(0x8aa36a).fillRect(12, 14, 7, 6).fillRect(25, 14, 7, 6);
+      g.fillStyle(0x1b241d).fillRect(20, 23, 7, 9);
+      g.fillStyle(0xf4f7ff).fillRect(10, 24, 4, 3);
+      g.fillStyle(0xffd36b).fillRect(32, 23, 8, 3);
+      g.fillStyle(0x101626).fillCircle(12, 34, 5).fillCircle(32, 34, 5);
+      g.fillStyle(0x6f7d65).fillCircle(12, 34, 2).fillCircle(32, 34, 2);
+      g.fillStyle(0xff4d6d).fillRect(20, 6, 5, 5);
+    });
+
+    make("enemy-sparkrover", (g) => {
+      g.fillStyle(0x0b1326, 0.72).fillEllipse(22, 37, 34, 8);
+      g.fillStyle(0x2b3245).fillRoundedRect(8, 16, 28, 18, 8);
+      g.fillStyle(0x68758b).fillRoundedRect(11, 12, 22, 18, 7);
+      g.fillStyle(0xffd36b).fillCircle(22, 20, 7);
+      g.fillStyle(0xfff4a3).fillCircle(22, 20, 3);
+      g.lineStyle(3, 0xffe15c);
+      g.strokeLineShape(new Phaser.Geom.Line(22, 3, 17, 13));
+      g.strokeLineShape(new Phaser.Geom.Line(22, 3, 28, 13));
+      g.fillStyle(0x101626).fillCircle(12, 33, 5).fillCircle(32, 33, 5);
+      g.fillStyle(0x8f9aad).fillCircle(12, 33, 2).fillCircle(32, 33, 2);
+      g.fillStyle(0x35d9ff).fillRect(15, 24, 14, 3);
+    });
+
+    make("enemy-changebot", (g) => {
+      g.fillStyle(0x0b1326, 0.7).fillEllipse(22, 37, 32, 8);
+      g.fillStyle(0x26324a).fillRoundedRect(10, 10, 24, 27, 7);
+      g.fillStyle(0x6d7d94).fillRoundedRect(13, 8, 18, 26, 5);
+      g.fillStyle(0x35d9ff).fillRect(16, 15, 12, 5);
+      g.fillStyle(0x0b1427).fillRect(18, 16, 3, 3).fillRect(25, 16, 3, 3);
+      g.fillStyle(0x8f9aad).fillRect(7, 20, 6, 12).fillRect(32, 20, 6, 12);
+      g.fillStyle(0x101626).fillRect(14, 35, 6, 6).fillRect(25, 35, 6, 6);
+      g.fillStyle(0xffd36b).fillRect(19, 25, 6, 4);
+    });
+
+    make("enemy-changebot-fast", (g) => {
+      g.fillStyle(0x0b1326, 0.7).fillEllipse(22, 37, 36, 8);
+      g.fillStyle(0x151b2c).fillRoundedRect(8, 16, 28, 18, 7);
+      g.fillStyle(0xff4d6d).fillRoundedRect(12, 10, 20, 18, 5);
+      g.fillStyle(0xfff4a3).fillRect(16, 16, 12, 5);
+      g.fillStyle(0x101626).fillRect(18, 17, 3, 3).fillRect(25, 17, 3, 3);
+      g.fillStyle(0x6ee7ff).fillTriangle(8, 24, 0, 18, 8, 30);
+      g.fillTriangle(36, 24, 44, 18, 36, 30);
+      g.fillStyle(0x101626).fillCircle(13, 35, 5).fillCircle(31, 35, 5);
+      g.fillStyle(0xffd36b).fillCircle(13, 35, 2).fillCircle(31, 35, 2);
+    });
+
+    make("enemy-escapebot", (g) => {
+      g.fillStyle(0x0b1326, 0.7).fillEllipse(22, 37, 34, 8);
+      g.fillStyle(0x20334a).fillCircle(22, 23, 16);
+      g.fillStyle(0x6ee7ff).fillCircle(22, 23, 11);
+      g.fillStyle(0x0b1427).fillCircle(18, 21, 3).fillCircle(26, 21, 3);
+      g.fillStyle(0xffd36b).fillRect(18, 28, 8, 3);
+      g.lineStyle(3, 0x8f9aad);
+      g.strokeLineShape(new Phaser.Geom.Line(9, 22, 2, 15));
+      g.strokeLineShape(new Phaser.Geom.Line(35, 22, 42, 15));
+      g.fillStyle(0x101626).fillRect(13, 35, 6, 5).fillRect(25, 35, 6, 5);
+    });
+
+    make("enemy-escapebot-small", (g) => {
+      g.fillStyle(0x0b1326, 0.62).fillEllipse(22, 36, 27, 7);
+      g.fillStyle(0x20334a).fillCircle(22, 24, 12);
+      g.fillStyle(0x6ee7ff).fillCircle(22, 24, 7);
+      g.fillStyle(0x0b1427).fillCircle(19, 23, 2).fillCircle(25, 23, 2);
+      g.lineStyle(3, 0x8f9aad);
+      g.strokeLineShape(new Phaser.Geom.Line(13, 31, 8, 38));
+      g.strokeLineShape(new Phaser.Geom.Line(31, 31, 36, 38));
+    });
+
+    make("enemy-escape-shooter", (g) => {
+      g.fillStyle(0x0b1326, 0.62).fillEllipse(22, 36, 28, 7);
+      g.fillStyle(0x28364d).fillRoundedRect(10, 15, 24, 19, 7);
+      g.fillStyle(0x6ee7ff).fillRoundedRect(13, 12, 18, 17, 6);
+      g.fillStyle(0x0b1427).fillCircle(18, 20, 2).fillCircle(26, 20, 2);
+      g.fillStyle(0xffd36b).fillRect(30, 23, 11, 4);
+      g.fillStyle(0x101626).fillCircle(14, 34, 4).fillCircle(30, 34, 4);
+      g.fillStyle(0x8f9aad).fillCircle(14, 34, 2).fillCircle(30, 34, 2);
+    });
+
+    make("enemy-escape-hunter", (g) => {
+      g.fillStyle(0x0b1326, 0.62).fillEllipse(22, 36, 28, 7);
+      g.fillStyle(0x3a2430).fillRoundedRect(9, 17, 26, 17, 8);
+      g.fillStyle(0xff4d6d).fillCircle(22, 21, 9);
+      g.fillStyle(0xffffff).fillCircle(18, 20, 3).fillCircle(26, 20, 3);
+      g.fillStyle(0x101626).fillCircle(18, 21, 1).fillCircle(26, 21, 1);
+      g.fillStyle(0xffd36b).fillTriangle(9, 24, 1, 19, 9, 30);
+      g.fillTriangle(35, 24, 43, 19, 35, 30);
+      g.fillStyle(0x101626).fillCircle(14, 34, 4).fillCircle(30, 34, 4);
+    });
+
+    make("enemy-karambit", (g) => {
+      g.fillStyle(0x0b1326, 0.72).fillEllipse(22, 36, 32, 8);
+      g.fillStyle(0x8b4c24).fillRoundedRect(10, 11, 24, 26, 8);
+      g.fillStyle(0xd0a06a).fillCircle(22, 14, 8);
+      g.fillStyle(0x151515).fillRect(12, 19, 20, 8);
+      g.fillStyle(0xffffff).fillRect(16, 21, 4, 3).fillRect(25, 21, 4, 3);
+      g.fillStyle(0xc7332d).fillRect(13, 27, 18, 7);
+      g.fillStyle(0x2c1b10).fillRect(15, 34, 5, 7).fillRect(25, 34, 5, 7);
+      g.lineStyle(3, 0xd9d2bd);
+      g.strokeLineShape(new Phaser.Geom.Line(8, 23, 2, 15));
+      g.strokeLineShape(new Phaser.Geom.Line(36, 23, 42, 15));
+    });
+
+    make("enemy-teutonic", (g) => {
+      g.fillStyle(0x0b1326, 0.75).fillEllipse(22, 36, 34, 8);
+      g.fillStyle(0xc8d2df).fillRoundedRect(10, 7, 24, 31, 7);
+      g.fillStyle(0x244c9a).fillRect(8, 17, 28, 20);
+      g.fillStyle(0xffffff).fillRect(18, 18, 8, 17);
+      g.fillStyle(0x0e1e3d).fillRect(11, 13, 22, 6);
+      g.fillStyle(0x101010).fillRect(17, 15, 10, 3);
+      g.fillStyle(0x6a442a).fillRect(15, 37, 5, 5).fillRect(26, 37, 5, 5);
+      g.lineStyle(4, 0xb8c7d9).strokeLineShape(new Phaser.Geom.Line(38, 12, 38, 39));
+    });
+
+    makeSized("enemy-watchtower", TILE, TILE * 2, (g) => {
+      g.fillStyle(0x0b1326, 0.42).fillEllipse(22, 82, 34, 10);
+      g.fillStyle(0x5a351f).fillRect(13, 29, 6, 54).fillRect(26, 29, 6, 54);
+      g.lineStyle(3, 0x8a552b);
+      g.strokeLineShape(new Phaser.Geom.Line(12, 45, 33, 72));
+      g.strokeLineShape(new Phaser.Geom.Line(32, 45, 11, 72));
+      g.fillStyle(0x6b3f24).fillRect(5, 20, 34, 14);
+      g.fillStyle(0x9b6a3a).fillRect(8, 16, 28, 13);
+      g.fillStyle(0x3b2415).fillTriangle(3, 16, 22, 3, 41, 16);
+      g.fillStyle(0xffde6b, 0.15).fillCircle(22, 13, 10);
+    });
+
+    makeSized("enemy-watchtower-alert", TILE, TILE * 2, (g) => {
+      g.fillStyle(0x0b1326, 0.42).fillEllipse(22, 82, 34, 10);
+      g.fillStyle(0x5a351f).fillRect(13, 29, 6, 54).fillRect(26, 29, 6, 54);
+      g.lineStyle(3, 0x8a552b);
+      g.strokeLineShape(new Phaser.Geom.Line(12, 45, 33, 72));
+      g.strokeLineShape(new Phaser.Geom.Line(32, 45, 11, 72));
+      g.fillStyle(0x6b3f24).fillRect(5, 20, 34, 14);
+      g.fillStyle(0x9b6a3a).fillRect(8, 16, 28, 13);
+      g.fillStyle(0x3b2415).fillTriangle(3, 16, 22, 3, 41, 16);
+      g.fillStyle(0xfff06b, 0.55).fillCircle(22, 13, 14);
+      g.fillStyle(0xffffff, 0.9).fillCircle(22, 13, 5);
+    });
+
+    makeSized("enemy-castle", TILE * 3, TILE * 3, (g) => {
+      g.fillStyle(0x0b1326, 0.38).fillEllipse(66, 121, 104, 14);
+      g.fillStyle(0x4f5665).fillRect(18, 45, 96, 75);
+      g.fillStyle(0x717b8b).fillRect(24, 39, 84, 76);
+      g.fillStyle(0x343b48).fillRect(19, 22, 22, 34).fillRect(55, 15, 22, 41).fillRect(91, 22, 22, 34);
+      g.fillStyle(0x8793a5).fillRect(22, 18, 16, 28).fillRect(58, 11, 16, 35).fillRect(94, 18, 16, 28);
+      g.fillStyle(0x202631).fillRect(53, 84, 26, 36);
+      g.fillStyle(0xffd36b).fillRect(34, 59, 10, 10).fillRect(88, 59, 10, 10).fillRect(61, 54, 10, 10);
+      g.lineStyle(4, 0x232936).strokeRect(24, 39, 84, 76);
+    });
+
+    makeSized("castle-rubble", TILE * 3, TILE * 3, (g) => {
+      g.fillStyle(0x273044).fillRect(8, 76, 116, 44);
+      g.fillStyle(0x4f5665).fillRect(13, 88, 25, 24).fillRect(45, 72, 30, 38).fillRect(83, 83, 35, 29);
+      g.fillStyle(0x717b8b).fillRect(25, 66, 18, 14).fillRect(72, 61, 22, 16).fillRect(96, 70, 16, 12);
+      g.lineStyle(3, 0x1d2430);
+      g.strokeLineShape(new Phaser.Geom.Line(13, 88, 39, 112));
+      g.strokeLineShape(new Phaser.Geom.Line(45, 72, 75, 110));
+      g.strokeLineShape(new Phaser.Geom.Line(83, 83, 118, 112));
+    });
+
     make("enemy-pakunman", (g) => {
       g.fillStyle(0x0b1326, 0.75).fillEllipse(22, 35, 33, 9);
       g.fillStyle(0x35d9ff).slice(22, 22, 17, Phaser.Math.DegToRad(32), Phaser.Math.DegToRad(328), false).fillPath();
@@ -574,6 +956,49 @@ class BlastGame extends Phaser.Scene {
       g.fillStyle(0xffe15c).fillCircle(33, 4, 3);
     });
 
+    make("jktank-shell", (g) => {
+      g.fillStyle(0x0b1326, 0.85).fillEllipse(22, 26, 22, 8);
+      g.fillStyle(0x303848).fillCircle(22, 22, 8);
+      g.fillStyle(0x8f9aad).fillCircle(19, 19, 3);
+      g.lineStyle(2, 0x101622).strokeCircle(22, 22, 8);
+    });
+
+    make("drone-bullet", (g) => {
+      g.fillStyle(0xfff4a3, 0.3).fillEllipse(22, 22, 26, 10);
+      g.fillStyle(0xffd36b).fillRoundedRect(9, 18, 26, 8, 4);
+      g.fillStyle(0xffffff).fillCircle(33, 22, 3);
+      g.fillStyle(0xff7a3d).fillTriangle(8, 18, 2, 22, 8, 26);
+    });
+
+    make("robot-bullet", (g) => {
+      g.fillStyle(0x35d9ff, 0.22).fillEllipse(22, 22, 30, 12);
+      g.fillStyle(0x6ee7ff).fillRoundedRect(8, 18, 28, 8, 4);
+      g.fillStyle(0xffffff).fillCircle(33, 22, 3);
+      g.fillStyle(0x1d7dff).fillTriangle(8, 18, 2, 22, 8, 26);
+    });
+
+    make("jksoldier-bullet", (g) => {
+      g.fillStyle(0xfff2a0, 0.35).fillEllipse(22, 22, 24, 8);
+      g.fillStyle(0xf6d16b).fillRoundedRect(10, 19, 24, 6, 3);
+      g.fillStyle(0xffffff).fillCircle(33, 22, 2);
+      g.fillStyle(0xa66b2f).fillTriangle(10, 19, 5, 22, 10, 25);
+    });
+
+    make("electric-spark", (g) => {
+      g.fillStyle(0xffef6b, 0.25).fillCircle(22, 22, 19);
+      g.lineStyle(4, 0xfff36b, 0.95);
+      g.beginPath();
+      g.moveTo(22, 3);
+      g.lineTo(14, 20);
+      g.lineTo(23, 20);
+      g.lineTo(17, 40);
+      g.lineTo(32, 18);
+      g.lineTo(23, 18);
+      g.closePath();
+      g.strokePath();
+      g.fillStyle(0xffffff, 0.9).fillCircle(28, 11, 3);
+    });
+
     make("flame", (g) => {
       g.fillStyle(0xff4d38, 0.8).fillCircle(22, 22, 20);
       g.fillStyle(0xffa62b).fillCircle(22, 22, 14);
@@ -588,6 +1013,13 @@ class BlastGame extends Phaser.Scene {
       g.fillStyle(0x0b1326).fillCircle(22, 22, 17);
       g.lineStyle(4, 0x35d9ff).strokeCircle(22, 22, 14);
       g.fillStyle(0x35d9ff, 0.5).fillCircle(22, 22, 8);
+      g.fillStyle(0xffffff).fillCircle(22, 22, 3);
+    });
+
+    make("exit-clear", (g) => {
+      g.fillStyle(0x221904).fillCircle(22, 22, 17);
+      g.lineStyle(4, 0xffdc45).strokeCircle(22, 22, 14);
+      g.fillStyle(0xffdc45, 0.62).fillCircle(22, 22, 8);
       g.fillStyle(0xffffff).fillCircle(22, 22, 3);
     });
   }
@@ -611,6 +1043,20 @@ class BlastGame extends Phaser.Scene {
     makeWalk("jksoldier-up", 1);
     makeWalk("jksoldier-left", 2);
     makeWalk("jksoldier-right", 3);
+
+    if (this.textures.exists("enemy-jkfire-front-1") && !this.anims.exists("jkfire-down")) {
+      const makeJkFireWalk = (key, frames) => {
+        this.anims.create({
+          key,
+          frames: frames.map((frameKey) => ({ key: frameKey })),
+          frameRate: 5,
+          repeat: -1,
+        });
+      };
+      makeJkFireWalk("jkfire-down", ["enemy-jkfire-front-1", "enemy-jkfire-front-2"]);
+      makeJkFireWalk("jkfire-up", ["enemy-jkfire-back-1", "enemy-jkfire-back-2"]);
+      makeJkFireWalk("jkfire-side", ["enemy-jkfire-side-1", "enemy-jkfire-side-2"]);
+    }
   }
 
   createJkSoldierAnimationPreview() {
@@ -775,8 +1221,14 @@ class BlastGame extends Phaser.Scene {
       "solidWalls",
       "breakableWalls",
       "bombs",
+      "shells",
+      "droneBullets",
+      "jksoldierBullets",
+      "sparks",
       "flames",
       "enemies",
+      "rubbles",
+      "watchtowerAlertGraphics",
       "exitSprite",
       "player",
       "jkPreviewSprite",
@@ -799,11 +1251,20 @@ class BlastGame extends Phaser.Scene {
     this.solidWalls = this.physics.add.staticGroup();
     this.breakableWalls = this.physics.add.staticGroup();
     this.bombs = this.physics.add.staticGroup();
+    this.shells = this.physics.add.group({ allowGravity: false });
+    this.droneBullets = this.physics.add.group({ allowGravity: false });
+    this.jksoldierBullets = this.physics.add.group({ allowGravity: false });
+    this.sparks = this.physics.add.group({ allowGravity: false, immovable: true });
     this.flames = this.physics.add.group({ allowGravity: false, immovable: true });
     this.enemies = this.physics.add.group({ allowGravity: false });
+    this.rubbles = this.add.group();
     this.solidCells = new Set();
+    this.enemyBlockCells = new Map();
     this.breakableByCell = new Map();
     this.bombByCell = new Map();
+    this.watchtowers = [];
+    this.castles = [];
+    this.watchtowerAlertActive = false;
     this.nextEnemyId = 1;
     this.random = mulberry32(9271 + this.stageIndex * 7919);
 
@@ -890,27 +1351,90 @@ class BlastGame extends Phaser.Scene {
       (_player, wall) => !this.wallPass || wall.burning,
     );
     this.physics.add.overlap(this.player, this.flames, () => this.queuePlayerDeath());
-    this.physics.add.overlap(this.player, this.enemies, () => this.queuePlayerDeath());
+    this.physics.add.overlap(
+      this.player,
+      this.sparks,
+      () => this.queuePlayerDeath(),
+      (_player, spark) => !spark?.visualOnly,
+    );
+    this.physics.add.collider(
+      this.player,
+      this.enemies,
+      undefined,
+      (_player, enemy) =>
+        (enemy?.enemyType === "shell" && !enemy.shellAwake) ||
+        enemy?.enemyType === "watchtower" ||
+        enemy?.enemyType === "castle",
+    );
+    this.physics.add.overlap(
+      this.player,
+      this.enemies,
+      () => this.queuePlayerDeath(),
+      (_player, enemy) =>
+        (enemy?.enemyType !== "shell" || enemy.shellAwake) &&
+        enemy?.enemyType !== "watchtower" &&
+        enemy?.enemyType !== "castle",
+    );
+    this.physics.add.overlap(this.player, this.shells, (_player, shell) =>
+      this.explodeJkTankShell(shell),
+    );
+    this.physics.add.overlap(this.player, this.droneBullets, (_player, bullet) => {
+      bullet?.destroy();
+      this.queuePlayerDeath();
+    });
+    this.physics.add.overlap(this.player, this.jksoldierBullets, (_player, bullet) => {
+      bullet?.destroy();
+      this.queuePlayerDeath();
+    });
 
     this.spawnEnemies(openCells);
-    this.physics.add.collider(this.enemies, this.solidWalls, (enemy) => this.turnEnemy(enemy));
+    this.physics.add.collider(
+      this.enemies,
+      this.solidWalls,
+      (enemy) => this.turnEnemy(enemy),
+      (enemy) => !enemy.staticObstacle && (enemy.enemyType !== "drone" || enemy.droneMode !== "air"),
+    );
     this.physics.add.collider(
       this.enemies,
       this.breakableWalls,
-      (enemy) => this.turnEnemy(enemy),
-      (enemy) => enemy.enemyType !== "ghost",
+      (enemy, wall) => this.enemyTouchBreakableWall(enemy, wall),
+      (enemy) => !enemy.staticObstacle && enemy.enemyType !== "ghost" && (enemy.enemyType !== "drone" || enemy.droneMode !== "air"),
     );
     this.physics.add.collider(
       this.enemies,
       this.bombs,
       (enemy) => this.turnEnemy(enemy),
-      (enemy) => enemy.enemyType !== "pakunman",
+      (enemy) => !enemy.staticObstacle && enemy.enemyType !== "pakunman" && (enemy.enemyType !== "drone" || enemy.droneMode !== "air"),
     );
     this.physics.add.overlap(this.enemies, this.bombs, (enemy, bomb) =>
       this.enemyTouchBomb(enemy, bomb),
     );
     this.physics.add.overlap(this.enemies, this.flames, (enemy, flame) =>
       this.enemyTouchFlame(enemy, flame),
+    );
+    this.physics.add.collider(this.shells, this.solidWalls, (shell) =>
+      this.explodeJkTankShell(shell),
+    );
+    this.physics.add.collider(this.shells, this.breakableWalls, (shell) =>
+      this.explodeJkTankShell(shell),
+    );
+    this.physics.add.overlap(this.shells, this.bombs, (shell, bomb) =>
+      this.jkTankShellTouchBomb(shell, bomb),
+    );
+    this.physics.add.collider(this.droneBullets, this.solidWalls, (bullet) =>
+      this.destroyDroneBullet(bullet),
+    );
+    this.physics.add.collider(this.droneBullets, this.breakableWalls, (bullet) =>
+      this.destroyDroneBullet(bullet),
+    );
+    this.physics.add.overlap(this.droneBullets, this.bombs, (bullet, bomb) =>
+      this.droneBulletTouchBomb(bullet, bomb),
+    );
+    this.physics.add.collider(this.jksoldierBullets, this.solidWalls, (bullet) =>
+      this.destroyJkSoldierBullet(bullet),
+    );
+    this.physics.add.collider(this.jksoldierBullets, this.breakableWalls, (bullet) =>
+      this.destroyJkSoldierBullet(bullet),
     );
   }
 
@@ -932,23 +1456,57 @@ class BlastGame extends Phaser.Scene {
         const enemy = this.enemies.create(
           cell.col * TILE + TILE / 2,
           HUD_HEIGHT + cell.row * TILE + TILE / 2,
-          type === "jksoldier" ? "enemy-jksoldier" : `enemy-${type}`,
+          this.enemyTextureKey(type),
         );
         enemy.enemyId = this.nextEnemyId;
         this.nextEnemyId += 1;
         enemy.enemyType = type;
-        enemy.maxHealth = type === "pakunman" || type === "chevalier" ? 2 : 1;
+        enemy.maxHealth =
+          type === "castle"
+            ? 5
+            : type === "teutonic"
+              ? 3
+              : type === "pakunman" || type === "chevalier" || type === "jktank" || type === "guardbot" || type === "hq"
+                ? 2
+                : 1;
         enemy.health = enemy.maxHealth;
-        enemy.moveSpeed = type === "jksoldier"
-          ? Math.max(72, this.stageConfig.speed + 10)
-          : this.stageConfig.speed + Math.min(typeIndex, 3) * 7;
+        enemy.moveSpeed =
+          type === "jksoldier" || type === "jkfire"
+            ? Math.max(36, Math.round((this.stageConfig.speed + 10) * 0.5))
+            : type === "jktank"
+              ? Math.max(72, this.stageConfig.speed + 10)
+            : type === "hq"
+              ? Math.max(64, Math.round(this.stageConfig.speed * 0.72))
+              : type === "karambit"
+                ? Math.max(70, this.stageConfig.speed + 4)
+              : type === "teutonic"
+                ? Math.max(42, Math.round(this.stageConfig.speed * 0.48))
+              : type === "guardbot"
+                ? Math.max(58, Math.round(this.stageConfig.speed * 0.62))
+              : type === "sparkrover"
+                ? Math.max(120, this.stageConfig.speed + 18)
+              : type === "changebot"
+                ? Math.max(42, Math.round(this.stageConfig.speed * 0.46))
+              : type === "escapebot"
+                ? Math.max(66, Math.round(this.stageConfig.speed * 0.72))
+              : type === "crab"
+                ? this.stageConfig.speed
+              : type === "pikachu"
+                ? Math.max(42, Math.round(this.stageConfig.speed * 0.62))
+                : type === "bubble"
+                  ? Math.max(52, Math.round(this.stageConfig.speed * 0.82))
+                  : type === "shell"
+                    ? Math.max(60, Math.round(this.stageConfig.speed * 0.78))
+                    : type === "drone"
+                      ? Math.max(72, Math.round(this.stageConfig.speed * 0.72))
+                  : this.stageConfig.speed + Math.min(typeIndex, 3) * 7;
         enemy.baseMoveSpeed = enemy.moveSpeed;
         enemy.moveDirection = { x: 0, y: 0 };
         enemy.lastCenterKey = cellKey(cell.col, cell.row);
         enemy.lastMoveX = enemy.x;
         enemy.lastMoveY = enemy.y;
         enemy.stuckSince = this.time.now;
-        enemy.pakunmanTurnsUntilChange = type === "pakunman" || type === "jksoldier" ? 2 + Math.floor(this.random() * 2) : 0;
+        enemy.pakunmanTurnsUntilChange = type === "pakunman" || type === "jksoldier" || type === "jktank" || type === "jkfire" || type === "hq" ? 2 + Math.floor(this.random() * 2) : 0;
         enemy.pakunmanBaseScale = 1;
         enemy.pendingTurn = false;
         enemy.nextRetryAt = 0;
@@ -962,18 +1520,264 @@ class BlastGame extends Phaser.Scene {
         enemy.tepodonMode = null;
         enemy.tepodonTurned = false;
         enemy.tepodonExploding = false;
+        enemy.jktankMode = null;
+        enemy.jktankNextFireAt = 0;
+        enemy.jktankFireEvent = null;
+        enemy.jktankTurnEvent = null;
+        enemy.hqNextSummonAt = type === "hq" ? this.time.now + 1800 : 0;
+        enemy.ghostTurnsUntilRandom = type === "ghost" ? 2 + Math.floor(this.random() * 2) : 0;
+        enemy.jksoldierFootstepEvent = null;
+        enemy.jksoldierFireMode = null;
+        enemy.jksoldierFireEvent = null;
+        enemy.jksoldierResumeEvent = null;
+        enemy.jksoldierNextFireAt = 0;
+        enemy.jkfireBreathing = false;
+        enemy.jkfireBreathUntil = 0;
+        enemy.jkfireNextBreathAt = type === "jkfire" ? this.time.now + 1800 + this.random() * 1600 : 0;
+        enemy.jkfireNextFlameAt = 0;
+        enemy.jkfireFlames = [];
+        enemy.pikachuMode = null;
+        enemy.pikachuSparkEvent = null;
+        enemy.pikachuNextSparkAt = type === "pikachu" ? this.time.now + 2400 + this.random() * 1800 : 0;
+        enemy.bubbleSplit = false;
+        enemy.shellAwake = type !== "shell";
+        enemy.shellWaking = false;
+        enemy.shellWakeEvent = null;
+        enemy.droneMode = type === "drone" ? "air" : null;
+        enemy.droneNextModeAt = type === "drone" ? this.time.now + DRONE_AIR_DURATION + this.random() * 1800 : 0;
+        enemy.droneNextFireAt = 0;
+        enemy.droneAnimFrame = 0;
+        enemy.guardBotMode = null;
+        enemy.guardBotFireEvent = null;
+        enemy.guardBotResumeEvent = null;
+        enemy.guardBotNextFireAt = type === "guardbot" ? this.time.now + 1200 + this.random() * 900 : 0;
+        enemy.changeBotMode = "slow";
+        enemy.changeBotTransformEvent = null;
+        enemy.changeBotFastSpeed = Math.max(135, this.stageConfig.speed + 42);
+        enemy.escapeBotSplitUsed = false;
+        enemy.nonDefeatable = type === "watchtower";
+        enemy.staticObstacle = type === "watchtower" || type === "castle";
+        enemy.castleSummonEvent = null;
+        enemy.castleSummonedCount = 0;
+        enemy.teutonicBreakEvent = null;
         if (type === "jksoldier") {
           enemy.setDisplaySize(JK_SOLDIER_DISPLAY.width, JK_SOLDIER_DISPLAY.height);
           enemy.body.setSize(JK_SOLDIER_BODY.width, JK_SOLDIER_BODY.height, false);
           enemy.body.setOffset(JK_SOLDIER_BODY.offsetX, JK_SOLDIER_BODY.offsetY);
+        } else if (type === "jkfire") {
+          this.playJkFireWalk(enemy, { x: 0, y: 1 });
+        } else if (type === "jktank") {
+          this.applyJkTankFacing(enemy, { x: 0, y: 1 });
+        } else if (type === "hq") {
+          enemy.body.setSize(28, 24, true);
+        } else if (type === "bubble") {
+          enemy.body.setCircle(11, 11, 11);
+          enemy.setAlpha(0.86);
+        } else if (type === "shell") {
+          enemy.body.setSize(34, 34, true);
+          enemy.setDepth(3);
+        } else if (type === "drone") {
+          enemy.setTexture("enemy-drone-air-1");
+          enemy.body.setCircle(11, 11, 11);
+          enemy.setDepth(6);
+        } else if (type === "watchtower") {
+          this.setupWatchtower(enemy, cell.col, cell.row);
+        } else if (type === "castle") {
+          this.setupCastle(enemy, cell.col, cell.row);
+        } else if (type === "teutonic") {
+          enemy.body.setCircle(12, 10, 11);
+        } else if (type === "karambit") {
+          enemy.body.setCircle(11, 11, 13);
+        } else if (type === "guardbot") {
+          enemy.body.setSize(24, 26, true);
+        } else if (type === "sparkrover") {
+          enemy.body.setCircle(10, 12, 14);
+        } else if (type === "changebot") {
+          enemy.body.setSize(22, 24, true);
+        } else if (type === "escapebot") {
+          enemy.body.setCircle(11, 11, 12);
         } else {
           enemy.body.setCircle(12, 10, 11);
         }
-        enemy.setDepth(type === "ghost" ? 4 : 5);
+        enemy.setDepth(type === "watchtower" ? 4 : type === "castle" ? 4 : type === "shell" && !enemy.shellAwake ? 3 : type === "ghost" ? 4 : 5);
         if (type === "ghost") enemy.setAlpha(0.82);
-        this.chooseEnemyDirection(enemy, cell.col, cell.row);
+        if (type === "shell" || type === "watchtower" || type === "castle") {
+          enemy.setVelocity(0, 0);
+        } else {
+          this.chooseEnemyDirection(enemy, cell.col, cell.row);
+        }
       }
     });
+  }
+
+  enemyTextureKey(type) {
+    if (type === "jksoldier") return "enemy-jksoldier";
+    if (type === "jktank") return "enemy-jktank-front";
+    if (type === "jkfire") return "enemy-jkfire-front-1";
+    if (type === "shell") return this.tileTexture("breakable");
+    if (type === "castle") return "enemy-castle";
+    if (type === "watchtower") return "enemy-watchtower";
+    return `enemy-${type}`;
+  }
+
+  setupWatchtower(enemy, col, row) {
+    const footprint = this.enemyFootprintCells("watchtower", col, row);
+    this.clearBreakablesForEnemyFootprint(footprint);
+    enemy.setTexture("enemy-watchtower");
+    enemy.setDisplaySize(TILE, TILE * 2);
+    enemy.body.setSize(WATCHTOWER_BODY.width, WATCHTOWER_BODY.height, false);
+    enemy.body.setOffset((TILE - WATCHTOWER_BODY.width) / 2, TILE * 2 - WATCHTOWER_BODY.height - 2);
+    enemy.body.immovable = true;
+    enemy.watchCol = col;
+    enemy.watchRow = row;
+    this.watchtowers.push(enemy);
+    this.registerEnemyBlockCells(enemy, [{ col, row }]);
+  }
+
+  setupCastle(enemy, col, row) {
+    const footprint = this.enemyFootprintCells("castle", col, row);
+    this.clearBreakablesForEnemyFootprint(footprint);
+    enemy.setTexture("enemy-castle");
+    enemy.setDisplaySize(TILE * 3, TILE * 3);
+    enemy.body.setSize(CASTLE_BODY.width, CASTLE_BODY.height, false);
+    enemy.body.setOffset(0, 0);
+    enemy.body.immovable = true;
+    enemy.castleCol = col;
+    enemy.castleRow = row;
+    this.castles.push(enemy);
+    this.registerEnemyBlockCells(enemy, footprint);
+    enemy.castleSummonEvent = this.time.addEvent({
+      delay: CASTLE_SUMMON_INTERVAL,
+      loop: true,
+      callback: () => this.summonKarambitFromCastle(enemy),
+    });
+  }
+
+  summonKarambitFromCastle(castle) {
+    if (!castle?.active || castle.dying) return;
+    const activeSummons = this.enemies
+      .getChildren()
+      .filter((enemy) => enemy?.active && enemy.summonedByCastleId === castle.enemyId).length;
+    if (activeSummons >= CASTLE_MAX_KARAMBITS) return;
+
+    const origins = [
+      { col: castle.castleCol, row: castle.castleRow + 2 },
+      { col: castle.castleCol - 2, row: castle.castleRow },
+      { col: castle.castleCol + 2, row: castle.castleRow },
+      { col: castle.castleCol, row: castle.castleRow - 2 },
+    ];
+    const candidates = origins
+      .flatMap((origin) => [
+        origin,
+        { col: origin.col + 1, row: origin.row },
+        { col: origin.col - 1, row: origin.row },
+        { col: origin.col, row: origin.row + 1 },
+        { col: origin.col, row: origin.row - 1 },
+      ])
+      .filter(({ col, row }) => this.isEnemySpawnCellUsable("karambit", col, row));
+    if (candidates.length === 0) return;
+    const cell = candidates[Math.floor(this.random() * candidates.length)];
+    const karambit = this.enemies.create(
+      cell.col * TILE + TILE / 2,
+      HUD_HEIGHT + cell.row * TILE + TILE / 2,
+      "enemy-karambit",
+    );
+    this.initializeSummonedKarambit(karambit, cell, castle.enemyId);
+  }
+
+  initializeSummonedKarambit(enemy, cell, castleId) {
+    enemy.enemyId = this.nextEnemyId;
+    this.nextEnemyId += 1;
+    enemy.enemyType = "karambit";
+    enemy.summonedByCastleId = castleId;
+    enemy.maxHealth = 1;
+    enemy.health = 1;
+    enemy.moveSpeed = Math.max(70, this.stageConfig.speed + 4);
+    enemy.baseMoveSpeed = enemy.moveSpeed;
+    enemy.moveDirection = { x: 0, y: 0 };
+    enemy.lastCenterKey = cellKey(cell.col, cell.row);
+    enemy.lastMoveX = enemy.x;
+    enemy.lastMoveY = enemy.y;
+    enemy.stuckSince = this.time.now;
+    enemy.pendingTurn = false;
+    enemy.nextRetryAt = 0;
+    enemy.hitCooldownUntil = this.time.now + ENEMY_HIT_COOLDOWN;
+    enemy.body.setCircle(11, 11, 13);
+    enemy.setDepth(5);
+    this.chooseEnemyDirection(enemy, cell.col, cell.row, true);
+    this.updateHud();
+  }
+
+  updateHq(enemy, time) {
+    if (!enemy?.active || enemy.dying || enemy.jktankTurnEvent) return;
+    if (time < (enemy.hqNextSummonAt ?? 0)) return;
+    enemy.hqNextSummonAt = time + HQ_SUMMON_INTERVAL;
+    this.summonJkSoldierFromHq(enemy);
+  }
+
+  summonJkSoldierFromHq(hq) {
+    if (!hq?.active || hq.dying) return;
+    const activeJkSoldiers = this.enemies
+      .getChildren()
+      .filter((enemy) => enemy?.active && !enemy.dying && enemy.enemyType === "jksoldier").length;
+    if (activeJkSoldiers >= HQ_MAX_JK_SOLDIERS) return;
+
+    const hqCol = Phaser.Math.Clamp(Math.round((hq.x - TILE / 2) / TILE), 1, COLS - 2);
+    const hqRow = Phaser.Math.Clamp(Math.round((hq.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const candidates = [
+      { col: hqCol + 1, row: hqRow },
+      { col: hqCol - 1, row: hqRow },
+      { col: hqCol, row: hqRow + 1 },
+      { col: hqCol, row: hqRow - 1 },
+      { col: hqCol + 1, row: hqRow + 1 },
+      { col: hqCol - 1, row: hqRow + 1 },
+      { col: hqCol + 1, row: hqRow - 1 },
+      { col: hqCol - 1, row: hqRow - 1 },
+    ].filter(({ col, row }) => this.isEnemySpawnCellUsable("jksoldier", col, row));
+    if (candidates.length === 0) return;
+    const cell = candidates[Math.floor(this.random() * candidates.length)];
+    const soldier = this.enemies.create(
+      cell.col * TILE + TILE / 2,
+      HUD_HEIGHT + cell.row * TILE + TILE / 2,
+      "enemy-jksoldier",
+    );
+    this.initializeSummonedJkSoldier(soldier, cell, hq.enemyId);
+    hq.setTint(0xbfd99a);
+    this.time.delayedCall(160, () => {
+      if (hq?.active) hq.clearTint();
+    });
+  }
+
+  initializeSummonedJkSoldier(enemy, cell, hqId) {
+    enemy.enemyId = this.nextEnemyId;
+    this.nextEnemyId += 1;
+    enemy.enemyType = "jksoldier";
+    enemy.summonedByHqId = hqId;
+    enemy.maxHealth = 1;
+    enemy.health = 1;
+    enemy.moveSpeed = Math.max(36, Math.round((this.stageConfig.speed + 10) * 0.5));
+    enemy.baseMoveSpeed = enemy.moveSpeed;
+    enemy.moveDirection = { x: 0, y: 0 };
+    enemy.lastCenterKey = cellKey(cell.col, cell.row);
+    enemy.lastMoveX = enemy.x;
+    enemy.lastMoveY = enemy.y;
+    enemy.stuckSince = this.time.now;
+    enemy.pakunmanTurnsUntilChange = 2 + Math.floor(this.random() * 2);
+    enemy.pakunmanBaseScale = 1;
+    enemy.pendingTurn = false;
+    enemy.nextRetryAt = 0;
+    enemy.hitCooldownUntil = this.time.now + ENEMY_HIT_COOLDOWN;
+    enemy.jksoldierFootstepEvent = null;
+    enemy.jksoldierFireMode = null;
+    enemy.jksoldierFireEvent = null;
+    enemy.jksoldierResumeEvent = null;
+    enemy.jksoldierNextFireAt = 0;
+    enemy.setDisplaySize(JK_SOLDIER_DISPLAY.width, JK_SOLDIER_DISPLAY.height);
+    enemy.body.setSize(JK_SOLDIER_BODY.width, JK_SOLDIER_BODY.height, false);
+    enemy.body.setOffset(JK_SOLDIER_BODY.offsetX, JK_SOLDIER_BODY.offsetY);
+    enemy.setDepth(5);
+    this.chooseEnemyDirection(enemy, cell.col, cell.row, true);
+    this.updateHud();
   }
 
   findEnemySpawnCellIndex(cells, type) {
@@ -981,15 +1785,114 @@ class BlastGame extends Phaser.Scene {
       .map((cell, index) => ({ ...cell, index }))
       .filter(
         ({ col, row }) =>
-          this.availableEnemyDirections({ enemyType: type }, col, row).length > 0,
+          this.isEnemySpawnCellUsable(type, col, row) &&
+          (type === "castle" ||
+            type === "watchtower" ||
+            this.availableEnemyDirections({ enemyType: type }, col, row).length > 0),
       );
     if (candidates.length === 0) return -1;
-    if (type !== "jksoldier") return candidates[0].index;
-    return candidates.sort(
+    if (this.stageIndex === 8 && type === "jksoldier") {
+      const spawnedJkSoldiers = this.enemies
+        .getChildren()
+        .filter((enemy) => enemy?.active && enemy.enemyType === "jksoldier").length;
+      const targets = [
+        { col: 4, row: 3 },
+        { col: 11, row: 3 },
+        { col: 4, row: 9 },
+        { col: 11, row: 9 },
+      ];
+      const target = targets[Math.min(spawnedJkSoldiers, targets.length - 1)];
+      return candidates.sort(
         (a, b) =>
-          Math.abs(a.col - COLS / 2) + Math.abs(a.row - ROWS / 2) -
-          (Math.abs(b.col - COLS / 2) + Math.abs(b.row - ROWS / 2)),
+          Math.abs(a.col - target.col) + Math.abs(a.row - target.row) -
+            (Math.abs(b.col - target.col) + Math.abs(b.row - target.row)),
       )[0].index;
+    }
+    if (type !== "jksoldier" && type !== "jktank" && type !== "jkfire") return candidates[0].index;
+    const crowding = (cell) => {
+      let score = 0;
+      for (let row = cell.row - 1; row <= cell.row + 1; row += 1) {
+        for (let col = cell.col - 1; col <= cell.col + 1; col += 1) {
+          if (col === cell.col && row === cell.row) continue;
+          const key = cellKey(col, row);
+          if (this.solidCells.has(key)) score += 2;
+          if (this.breakableByCell.has(key)) score += 1;
+        }
+      }
+      return score;
+    };
+    return candidates.sort(
+      (a, b) =>
+        crowding(a) - crowding(b) ||
+        Math.abs(a.col - COLS / 2) + Math.abs(a.row - ROWS / 2) -
+          (Math.abs(b.col - COLS / 2) + Math.abs(b.row - ROWS / 2)),
+    )[0].index;
+  }
+
+  isEnemySpawnCellUsable(type, col, row) {
+    const footprint = this.enemyFootprintCells(type, col, row);
+    return footprint.every(({ col: cellCol, row: cellRow }) => {
+      const key = cellKey(cellCol, cellRow);
+      const inBounds =
+        cellCol > 0 &&
+        cellCol < COLS - 1 &&
+        cellRow > 0 &&
+        cellRow < ROWS - 1;
+      if (!inBounds || this.bombByCell.has(key) || this.enemyBlockCells.has(key)) return false;
+      if ((type === "castle" || type === "watchtower") && this.exitCell && key === cellKey(this.exitCell.col, this.exitCell.row)) {
+        return false;
+      }
+      if (type === "castle" || type === "watchtower") return true;
+      return !this.solidCells.has(key) && !this.breakableByCell.has(key);
+    });
+  }
+
+  enemyFootprintCells(type, col, row) {
+    if (type === "castle") {
+      return [
+        { col: col - 1, row: row - 1 },
+        { col, row: row - 1 },
+        { col: col + 1, row: row - 1 },
+        { col: col - 1, row },
+        { col, row },
+        { col: col + 1, row },
+        { col: col - 1, row: row + 1 },
+        { col, row: row + 1 },
+        { col: col + 1, row: row + 1 },
+      ];
+    }
+    if (type === "watchtower") {
+      return [
+        { col, row: row - 1 },
+        { col, row },
+      ];
+    }
+    return [{ col, row }];
+  }
+
+  registerEnemyBlockCells(owner, cells) {
+    owner.blockCells = cells;
+    cells.forEach(({ col, row }) => {
+      this.enemyBlockCells.set(cellKey(col, row), owner);
+    });
+  }
+
+  clearBreakablesForEnemyFootprint(cells) {
+    cells.forEach(({ col, row }) => {
+      const key = cellKey(col, row);
+      const wall = this.breakableByCell.get(key);
+      if (!wall || (this.exitCell && col === this.exitCell.col && row === this.exitCell.row)) return;
+      this.breakableByCell.delete(key);
+      wall.destroy();
+    });
+  }
+
+  unregisterEnemyBlockCells(owner) {
+    owner.blockCells?.forEach(({ col, row }) => {
+      const key = cellKey(col, row);
+      if (this.enemyBlockCells.get(key) === owner) this.enemyBlockCells.delete(key);
+    });
+    owner.blockCells = [];
   }
 
   showStageCard() {
@@ -1165,6 +2068,7 @@ class BlastGame extends Phaser.Scene {
     const nextKey = cellKey(col + intent.x, row + intent.y);
     const blocked =
       this.solidCells.has(nextKey) ||
+      this.enemyBlockCells.has(nextKey) ||
       (this.breakableByCell.has(nextKey) && (!this.wallPass || this.breakableByCell.get(nextKey)?.burning)) ||
       this.bombByCell.get(nextKey)?.ownerClear;
     if (blocked) return null;
@@ -1181,12 +2085,28 @@ class BlastGame extends Phaser.Scene {
   }
 
   updateEnemies(time, delta) {
+    this.updateWatchtowerAlert();
     const centerTolerance = Math.max(2, (this.stageConfig.speed * delta) / 1000 + 0.8);
     this.enemies.children.iterate((enemy) => {
       if (!enemy?.active || enemy.dying) return;
+      if (enemy.staticObstacle) {
+        enemy.setVelocity(0, 0);
+        return;
+      }
+      if (enemy.enemyType === "teutonic" && enemy.teutonicBreakEvent) return;
+      if (enemy.enemyType === "shell" && this.updateShell(enemy, time)) return;
+      if (enemy.enemyType === "drone" && this.updateDrone(enemy, time)) return;
+      if (enemy.enemyType === "guardbot" && this.updateGuardBot(enemy, time)) return;
+      if (enemy.enemyType === "changebot" && this.updateChangeBot(enemy, time)) return;
+      if (enemy.enemyType === "escapeShooter" && this.updateEscapeShooter(enemy, time)) return;
+      if (enemy.enemyType === "jkfire") this.updateJkFireBreath(enemy, time);
+      if (enemy.enemyType === "jksoldier" && this.updateJkSoldierFire(enemy, time)) return;
       if (enemy.enemyType === "bakudaso") this.updateBakudaso(enemy, time);
       if (enemy.bakudasoBombMode) return;
+      if (enemy.enemyType === "pikachu" && this.updatePikachu(enemy, time)) return;
       if (enemy.enemyType === "tepodon" && this.updateTepodon(enemy, time)) return;
+      if (enemy.enemyType === "jktank" && this.updateJkTank(enemy, time)) return;
+      if (enemy.enemyType === "hq") this.updateHq(enemy, time);
       if (enemy.enemyType === "chevalier") this.updateChevalier(enemy, time);
       if (enemy.enemyType === "pakunman") this.pakunmanEatNearbyBomb(enemy);
       if (enemy.enemyType === "pakunman") this.animatePakunman(enemy, time);
@@ -1219,6 +2139,9 @@ class BlastGame extends Phaser.Scene {
         this.chooseEnemyDirection(enemy, turnCol, turnRow);
         return;
       }
+
+      if ((enemy.enemyType === "jksoldier" || enemy.enemyType === "jkfire") && enemy.jksoldierFootstepEvent) return;
+      if ((enemy.enemyType === "jktank" || enemy.enemyType === "hq") && enemy.jktankTurnEvent) return;
 
       if (
         enemy.moveDirection.x === 0 &&
@@ -1275,12 +2198,51 @@ class BlastGame extends Phaser.Scene {
       { x: 0, y: 1 },
       { x: 0, y: -1 },
     ].filter(({ x, y }) => {
-      const key = cellKey(col + x, row + y);
+      const nextCol = col + x;
+      const nextRow = row + y;
+      const key = cellKey(nextCol, nextRow);
+      if (enemy.enemyType === "drone" && enemy.droneMode === "air") {
+        return nextCol > 0 && nextCol < COLS - 1 && nextRow > 0 && nextRow < ROWS - 1;
+      }
       if (this.solidCells.has(key)) return false;
+      if (this.enemyBlockCells.has(key)) return false;
       if (this.bombByCell.has(key) && enemy.enemyType !== "pakunman") return false;
       const wall = this.breakableByCell.get(key);
       if (wall?.burning && enemy.enemyType !== "ghost") return false;
+      if (enemy.enemyType === "teutonic") return true;
       return enemy.enemyType === "ghost" || !wall;
+    });
+  }
+
+  updateWatchtowerAlert() {
+    if (!this.watchtowers?.length || !this.player?.active) {
+      this.watchtowerAlertActive = false;
+      return;
+    }
+    const activeTowers = this.watchtowers.filter((tower) => tower?.active);
+    const alerted = activeTowers.some(
+      (tower) => Phaser.Math.Distance.Between(tower.x, tower.y - TILE * 0.5, this.player.x, this.player.y) <= WATCHTOWER_ALERT_RADIUS,
+    );
+    this.watchtowerAlertActive = alerted;
+    activeTowers.forEach((tower) => {
+      tower.setTexture(alerted ? "enemy-watchtower-alert" : "enemy-watchtower");
+    });
+    if (!this.watchtowerAlertGraphics) {
+      this.watchtowerAlertGraphics = this.add.graphics().setDepth(3);
+    }
+    this.watchtowerAlertGraphics.clear();
+    activeTowers.forEach((tower) => {
+      const cx = tower.x;
+      const cy = tower.y - TILE * 0.5;
+      const segments = 40;
+      this.watchtowerAlertGraphics.lineStyle(2, alerted ? 0xff4d4d : 0xaa2a2a, alerted ? 0.72 : 0.38);
+      for (let i = 0; i < segments; i += 2) {
+        const a0 = (Math.PI * 2 * i) / segments;
+        const a1 = (Math.PI * 2 * (i + 1)) / segments;
+        this.watchtowerAlertGraphics.beginPath();
+        this.watchtowerAlertGraphics.arc(cx, cy, WATCHTOWER_ALERT_RADIUS, a0, a1);
+        this.watchtowerAlertGraphics.strokePath();
+      }
     });
   }
 
@@ -1297,7 +2259,7 @@ class BlastGame extends Phaser.Scene {
       (direction) =>
         direction.x === enemy.moveDirection.x && direction.y === enemy.moveDirection.y,
     );
-    if (enemy.enemyType === "wander" && canContinueForward) {
+    if ((enemy.enemyType === "wander" || enemy.enemyType === "crab" || enemy.enemyType === "pikachu" || enemy.enemyType === "bubble" || enemy.enemyType === "shell" || enemy.enemyType === "sparkrover" || (enemy.enemyType === "drone" && enemy.droneMode === "air")) && canContinueForward) {
       enemy.nextRetryAt = 0;
       enemy.setVelocity(
         enemy.moveDirection.x * enemy.moveSpeed,
@@ -1306,13 +2268,19 @@ class BlastGame extends Phaser.Scene {
       return;
     }
 
-    if (enemy.enemyType === "ghost" && canContinueForward && !forceTurn && this.random() < 0.72) {
-      enemy.nextRetryAt = 0;
-      enemy.setVelocity(
-        enemy.moveDirection.x * enemy.moveSpeed,
-        enemy.moveDirection.y * enemy.moveSpeed,
-      );
-      return;
+    let ghostForceRandomTurn = false;
+    if (enemy.enemyType === "ghost" && canContinueForward && !forceTurn) {
+      enemy.ghostTurnsUntilRandom = Math.max(0, (enemy.ghostTurnsUntilRandom ?? 2) - 1);
+      if (enemy.ghostTurnsUntilRandom > 0) {
+        enemy.nextRetryAt = 0;
+        enemy.setVelocity(
+          enemy.moveDirection.x * enemy.moveSpeed,
+          enemy.moveDirection.y * enemy.moveSpeed,
+        );
+        return;
+      }
+      enemy.ghostTurnsUntilRandom = 3 + Math.floor(this.random() * 2);
+      ghostForceRandomTurn = true;
     }
 
     const reverse = {
@@ -1325,7 +2293,12 @@ class BlastGame extends Phaser.Scene {
     const choices = forwardChoices.length > 0 ? forwardChoices : available;
     const bombTarget = enemy.enemyType === "pakunman" ? this.nearestBombCell(col, row) : null;
     const shouldChase =
+      this.watchtowerAlertActive ||
       enemy.enemyType === "chaser" ||
+      enemy.enemyType === "teutonic" ||
+      enemy.enemyType === "guardbot" ||
+      (enemy.enemyType === "changebot" && enemy.changeBotMode === "fast") ||
+      enemy.enemyType === "escapeHunter" ||
       Boolean(bombTarget) ||
       (enemy.enemyType === "kedama" && enemy.kedamaBurning);
 
@@ -1347,7 +2320,7 @@ class BlastGame extends Phaser.Scene {
           bestDistance,
       );
       direction = bestChoices[Math.floor(this.random() * bestChoices.length)];
-    } else if ((enemy.enemyType === "pakunman" || enemy.enemyType === "jksoldier") && canContinueForward && !forceTurn) {
+    } else if ((enemy.enemyType === "pakunman" || enemy.enemyType === "jksoldier" || enemy.enemyType === "jktank" || enemy.enemyType === "jkfire" || enemy.enemyType === "hq") && canContinueForward && !forceTurn) {
       enemy.pakunmanTurnsUntilChange = Math.max(0, (enemy.pakunmanTurnsUntilChange ?? 2) - 1);
       if (enemy.pakunmanTurnsUntilChange > 0) {
         direction = enemy.moveDirection;
@@ -1361,15 +2334,61 @@ class BlastGame extends Phaser.Scene {
         enemy.pakunmanTurnsUntilChange = 2 + Math.floor(this.random() * 2);
       }
     } else {
-      direction = choices[Math.floor(this.random() * choices.length)];
+      const ghostChoices =
+        ghostForceRandomTurn
+          ? choices.filter(
+              (candidate) =>
+                candidate.x !== enemy.moveDirection.x || candidate.y !== enemy.moveDirection.y,
+            )
+          : choices;
+      const randomChoices = ghostChoices.length > 0 ? ghostChoices : choices;
+      direction = randomChoices[Math.floor(this.random() * randomChoices.length)];
     }
 
+    const previousDirection = enemy.moveDirection ?? { x: 0, y: 0 };
+    const directionChanged =
+      previousDirection.x !== 0 || previousDirection.y !== 0
+        ? previousDirection.x !== direction.x || previousDirection.y !== direction.y
+        : false;
     enemy.moveDirection = direction;
     enemy.nextRetryAt = 0;
+    if ((enemy.enemyType === "jksoldier" || enemy.enemyType === "jkfire") && directionChanged) {
+      this.pauseJkSoldierBeforeTurn(enemy, direction);
+      return;
+    }
+    if ((enemy.enemyType === "jktank" || enemy.enemyType === "hq") && directionChanged) {
+      this.pauseJkTankBeforeTurn(enemy, direction);
+      return;
+    }
     enemy.setVelocity(direction.x * enemy.moveSpeed, direction.y * enemy.moveSpeed);
     if (enemy.enemyType === "tepodon") this.rotateTepodon(enemy, direction);
     if (enemy.enemyType === "pakunman") this.rotatePakunman(enemy, direction);
     if (enemy.enemyType === "jksoldier") this.playJkSoldierWalk(enemy, direction);
+    if (enemy.enemyType === "jkfire") this.playJkFireWalk(enemy, direction);
+    if (enemy.enemyType === "jktank") this.applyJkTankFacing(enemy, direction);
+  }
+
+  pauseJkSoldierBeforeTurn(enemy, direction) {
+    enemy.setVelocity(0, 0);
+    if (enemy.enemyType === "jkfire") this.playJkFireWalk(enemy, direction);
+    else this.playJkSoldierWalk(enemy, direction);
+    enemy.jksoldierFootstepEvent?.remove(false);
+    enemy.jksoldierFootstepEvent = this.time.delayedCall(500, () => {
+      if (!enemy?.active || enemy.dying) return;
+      enemy.jksoldierFootstepEvent = null;
+      const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+      const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+      const canMove = this.availableEnemyDirections(enemy, col, row).some(
+        (candidate) => candidate.x === direction.x && candidate.y === direction.y,
+      );
+      if (!canMove) {
+        this.chooseEnemyDirection(enemy, col, row, true);
+        return;
+      }
+      enemy.setVelocity(direction.x * enemy.moveSpeed, direction.y * enemy.moveSpeed);
+      if (enemy.enemyType === "jkfire") this.playJkFireWalk(enemy, direction);
+      else this.playJkSoldierWalk(enemy, direction);
+    });
   }
 
   playJkSoldierWalk(enemy, direction) {
@@ -1378,7 +2397,240 @@ class BlastGame extends Phaser.Scene {
     if (direction.x < 0) key = "jksoldier-left";
     else if (direction.x > 0) key = "jksoldier-right";
     else if (direction.y < 0) key = "jksoldier-up";
+    enemy.setFlipX(false);
     if (this.anims.exists(key)) enemy.play(key, true);
+    else enemy.setTexture("enemy-jksoldier");
+    enemy.setScale(1);
+    enemy.setDisplaySize(JK_SOLDIER_DISPLAY.width, JK_SOLDIER_DISPLAY.height);
+    enemy.body?.setSize(JK_SOLDIER_BODY.width, JK_SOLDIER_BODY.height, false);
+    enemy.body?.setOffset(JK_SOLDIER_BODY.offsetX, JK_SOLDIER_BODY.offsetY);
+  }
+
+  playJkFireWalk(enemy, direction) {
+    if (!direction) return;
+    let key = "jkfire-down";
+    if (direction.x !== 0) key = "jkfire-side";
+    else if (direction.y < 0) key = "jkfire-up";
+    enemy.setFlipX(direction.x < 0);
+    if (this.anims.exists(key)) enemy.play(key, true);
+    else enemy.setTexture(direction.y < 0 ? "enemy-jkfire-back-1" : direction.x !== 0 ? "enemy-jkfire-side-1" : "enemy-jkfire-front-1");
+    enemy.setScale(1);
+    enemy.setDisplaySize(JK_FIRE_DISPLAY.width, JK_FIRE_DISPLAY.height);
+    enemy.body?.setSize(JK_FIRE_BODY.width, JK_FIRE_BODY.height, false);
+    enemy.body?.setOffset(JK_FIRE_BODY.offsetX, JK_FIRE_BODY.offsetY);
+  }
+
+  pauseJkTankBeforeTurn(enemy, direction) {
+    enemy.setVelocity(0, 0);
+    enemy.jktankMode = "turning";
+    this.applyJkTankFacing(enemy, direction);
+    enemy.jktankTurnEvent?.remove(false);
+    enemy.jktankTurnEvent = this.time.delayedCall(JKTANK_TURN_WAIT, () => {
+      if (!enemy?.active || enemy.dying) return;
+      enemy.jktankTurnEvent = null;
+      enemy.jktankMode = null;
+      const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+      const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+      const canMove = this.availableEnemyDirections(enemy, col, row).some(
+        (candidate) => candidate.x === direction.x && candidate.y === direction.y,
+      );
+      if (!canMove) {
+        this.chooseEnemyDirection(enemy, col, row, true);
+        return;
+      }
+      enemy.setVelocity(direction.x * enemy.moveSpeed, direction.y * enemy.moveSpeed);
+      this.applyJkTankFacing(enemy, direction);
+    });
+  }
+
+  updateJkSoldierFire(enemy, time) {
+    if (enemy.jksoldierFireMode === "firing") return true;
+    if (enemy.jksoldierFootstepEvent) return false;
+    if (time < (enemy.jksoldierNextFireAt ?? 0)) return false;
+    const direction = enemy.moveDirection;
+    if (!direction || (direction.x === 0 && direction.y === 0)) return false;
+    if (!this.jkSoldierSeesPlayer(enemy, direction)) return false;
+    this.armJkSoldierShot(enemy, direction);
+    return true;
+  }
+
+  jkSoldierSeesPlayer(enemy, direction) {
+    const enemyCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const enemyRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const playerCol = Phaser.Math.Clamp(Math.round((this.player.x - TILE / 2) / TILE), 1, COLS - 2);
+    const playerRow = Phaser.Math.Clamp(Math.round((this.player.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    if (direction.x !== 0) {
+      if (playerRow !== enemyRow || Math.sign(playerCol - enemyCol) !== direction.x) return false;
+    } else if (direction.y !== 0) {
+      if (playerCol !== enemyCol || Math.sign(playerRow - enemyRow) !== direction.y) return false;
+    } else {
+      return false;
+    }
+
+    let col = enemyCol + direction.x;
+    let row = enemyRow + direction.y;
+    while (col > 0 && col < COLS - 1 && row > 0 && row < ROWS - 1) {
+      const key = cellKey(col, row);
+      if (
+        this.solidCells.has(key) ||
+        this.breakableByCell.has(key) ||
+        this.bombByCell.has(key) ||
+        this.enemyBlockCells.has(key)
+      ) return false;
+      if (col === playerCol && row === playerRow) return true;
+      col += direction.x;
+      row += direction.y;
+    }
+    return false;
+  }
+
+  armJkSoldierShot(enemy, direction) {
+    if (!enemy?.active || enemy.dying || enemy.jksoldierFireMode === "firing") return;
+    enemy.jksoldierFireMode = "firing";
+    enemy.setVelocity(0, 0);
+    enemy.anims?.stop();
+    enemy.jksoldierFootstepEvent?.remove(false);
+    enemy.jksoldierFootstepEvent = null;
+    enemy.moveDirection = { x: direction.x, y: direction.y };
+    this.showJkSoldierFirePose(enemy, direction);
+    enemy.jksoldierFireEvent?.remove(false);
+    enemy.jksoldierResumeEvent?.remove(false);
+    enemy.jksoldierFireEvent = this.time.delayedCall(JK_SOLDIER_FIRE_DELAY, () =>
+      this.fireJkSoldierBullet(enemy, direction),
+    );
+    enemy.jksoldierResumeEvent = this.time.delayedCall(
+      JK_SOLDIER_FIRE_DELAY + JK_SOLDIER_FIRE_RECOVER,
+      () => this.finishJkSoldierShot(enemy),
+    );
+  }
+
+  showJkSoldierFirePose(enemy, direction) {
+    let body = JK_SOLDIER_BODY;
+    if (direction.x !== 0) {
+      enemy.setTexture(
+        this.textures.exists("enemy-jksoldier-fire-side") ? "enemy-jksoldier-fire-side" : "enemy-jksoldier",
+      );
+      enemy.setFlipX(direction.x < 0);
+      enemy.setDisplaySize(JK_SOLDIER_FIRE_DISPLAY.side.width, JK_SOLDIER_FIRE_DISPLAY.side.height);
+      body = JK_SOLDIER_FIRE_SIDE_BODY;
+    } else if (direction.y < 0) {
+      enemy.setTexture(
+        this.textures.exists("enemy-jksoldier-fire-back") ? "enemy-jksoldier-fire-back" : "enemy-jksoldier",
+      );
+      enemy.setFlipX(false);
+      enemy.setDisplaySize(JK_SOLDIER_FIRE_DISPLAY.back.width, JK_SOLDIER_FIRE_DISPLAY.back.height);
+    } else {
+      enemy.setTexture(
+        this.textures.exists("enemy-jksoldier-fire-front") ? "enemy-jksoldier-fire-front" : "enemy-jksoldier",
+      );
+      enemy.setFlipX(false);
+      enemy.setDisplaySize(JK_SOLDIER_FIRE_DISPLAY.front.width, JK_SOLDIER_FIRE_DISPLAY.front.height);
+    }
+    enemy.body?.setSize(body.width, body.height, false);
+    enemy.body?.setOffset(body.offsetX, body.offsetY);
+  }
+
+  fireJkSoldierBullet(enemy, direction) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "jksoldier") return;
+    enemy.jksoldierFireEvent = null;
+    const bullet = this.jksoldierBullets.create(
+      enemy.x + direction.x * 22,
+      enemy.y + direction.y * 22,
+      "jksoldier-bullet",
+    );
+    bullet.body.setCircle(5, 17, 17);
+    bullet.setDepth(7);
+    bullet.setVelocity(direction.x * JK_SOLDIER_BULLET_SPEED, direction.y * JK_SOLDIER_BULLET_SPEED);
+    bullet.setAngle(direction.x > 0 ? 0 : direction.x < 0 ? 180 : direction.y > 0 ? 90 : -90);
+  }
+
+  finishJkSoldierShot(enemy) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "jksoldier") return;
+    enemy.jksoldierFireMode = null;
+    enemy.jksoldierResumeEvent = null;
+    enemy.jksoldierNextFireAt = this.time.now + JK_SOLDIER_FIRE_COOLDOWN;
+    const direction = enemy.moveDirection ?? { x: 0, y: 1 };
+    this.playJkSoldierWalk(enemy, direction);
+    const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const canMove = this.availableEnemyDirections(enemy, col, row).some(
+      (candidate) => candidate.x === direction.x && candidate.y === direction.y,
+    );
+    if (canMove) {
+      enemy.setVelocity(direction.x * enemy.moveSpeed, direction.y * enemy.moveSpeed);
+    } else {
+      this.chooseEnemyDirection(enemy, col, row, true);
+    }
+  }
+
+  updateJkFireBreath(enemy, time) {
+    if (!enemy?.active || enemy.dying) return false;
+    if (!enemy.jkfireBreathing && time >= (enemy.jkfireNextBreathAt ?? 0)) {
+      enemy.jkfireBreathing = true;
+      enemy.jkfireBreathUntil = time + JK_FIRE_BREATH_DURATION;
+      enemy.jkfireNextFlameAt = 0;
+    }
+    if (!enemy.jkfireBreathing) return false;
+
+    if (time >= (enemy.jkfireBreathUntil ?? 0)) {
+      enemy.jkfireBreathing = false;
+      enemy.jkfireNextBreathAt = time + JK_FIRE_BREATH_COOLDOWN;
+      return false;
+    }
+    if (time < (enemy.jkfireNextFlameAt ?? 0)) return false;
+
+    enemy.jkfireNextFlameAt = time + JK_FIRE_BREATH_INTERVAL;
+    this.createJkFireBreath(enemy);
+    return false;
+  }
+
+  createJkFireBreath(enemy) {
+    const direction = enemy.moveDirection ?? { x: 0, y: 1 };
+    if (direction.x === 0 && direction.y === 0) return;
+    const originCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const originRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    for (let distance = 1; distance <= JK_FIRE_BREATH_RANGE; distance += 1) {
+      const col = originCol + direction.x * distance;
+      const row = originRow + direction.y * distance;
+      const key = cellKey(col, row);
+      const enemyBlocker = this.enemyBlockCells.get(key);
+      if (enemyBlocker?.enemyType === "castle") {
+        const flame = this.createFlame(col, row, enemy, 180);
+        enemy.jkfireFlames?.push(flame);
+        break;
+      }
+      if (enemyBlocker?.isCastleRubble || enemyBlocker?.enemyType === "watchtower") break;
+      if (this.solidCells.has(key)) break;
+      const flame = this.createFlame(col, row, enemy, 180);
+      enemy.jkfireFlames?.push(flame);
+
+      const chainedBomb = this.bombByCell.get(key);
+      if (chainedBomb) this.time.delayedCall(30, () => this.explodeBomb(chainedBomb));
+
+      const wall = this.breakableByCell.get(key);
+      if (wall) {
+        this.destroyWall(wall);
+        break;
+      }
+    }
+  }
+
+  applyJkTankFacing(enemy, direction) {
+    if (!direction) return;
+    if (direction.x !== 0) {
+      enemy.setTexture("enemy-jktank-side");
+      enemy.setFlipX(direction.x > 0);
+      enemy.setDisplaySize(JK_TANK_DISPLAY.side.width, JK_TANK_DISPLAY.side.height);
+    } else if (direction.y < 0) {
+      enemy.setTexture("enemy-jktank-back");
+      enemy.setFlipX(false);
+      enemy.setDisplaySize(JK_TANK_DISPLAY.back.width, JK_TANK_DISPLAY.back.height);
+    } else {
+      enemy.setTexture("enemy-jktank-front");
+      enemy.setFlipX(false);
+      enemy.setDisplaySize(JK_TANK_DISPLAY.front.width, JK_TANK_DISPLAY.front.height);
+    }
+    enemy.body?.setSize(JK_TANK_BODY.width, JK_TANK_BODY.height, true);
   }
 
   rotatePakunman(enemy, direction) {
@@ -1397,6 +2649,622 @@ class BlastGame extends Phaser.Scene {
     }
     const open = (Math.sin(time * 0.022) + 1) / 2;
     enemy.setScale(0.88 + open * 0.18, 1.08 - open * 0.1);
+  }
+
+  updateShell(enemy) {
+    if (enemy.shellAwake) return false;
+    enemy.setVelocity(0, 0);
+    if (!enemy.shellWaking && this.playerWithinShellWakeRange(enemy)) {
+      this.awakenShell(enemy);
+    }
+    return true;
+  }
+
+  playerWithinShellWakeRange(enemy) {
+    const enemyCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const enemyRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const playerCol = Phaser.Math.Clamp(Math.round((this.player.x - TILE / 2) / TILE), 1, COLS - 2);
+    const playerRow = Phaser.Math.Clamp(Math.round((this.player.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    return Math.abs(playerCol - enemyCol) + Math.abs(playerRow - enemyRow) <= 3;
+  }
+
+  awakenShell(enemy) {
+    if (!enemy?.active || enemy.dying || enemy.shellAwake || enemy.shellWaking) return;
+    enemy.shellWaking = true;
+    enemy.setVelocity(0, 0);
+    enemy.setDepth(5);
+    enemy.setTexture("enemy-shell-awake");
+    enemy.body.setSize(30, 28, true);
+    enemy.setScale(0.82, 0.62);
+    this.tweens.add({
+      targets: enemy,
+      scaleX: 1,
+      scaleY: 1,
+      duration: SHELL_WAKE_DURATION,
+      ease: "Back.Out",
+      onComplete: () => this.finishShellWake(enemy),
+    });
+  }
+
+  finishShellWake(enemy) {
+    if (!enemy?.active || enemy.dying || enemy.shellAwake) return;
+    enemy.shellWaking = false;
+    enemy.shellAwake = true;
+    enemy.setScale(1);
+    enemy.setTexture("enemy-shell-awake");
+    enemy.body.setCircle(12, 10, 11);
+    const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    enemy.lastCenterKey = cellKey(col, row);
+    this.chooseEnemyDirection(enemy, col, row, true);
+  }
+
+  updatePikachu(enemy, time) {
+    if (enemy.pikachuMode === "sparking") return true;
+    if (time < (enemy.pikachuNextSparkAt ?? 0)) return false;
+
+    enemy.pikachuMode = "sparking";
+    enemy.setVelocity(0, 0);
+    const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    enemy.setPosition(col * TILE + TILE / 2, HUD_HEIGHT + row * TILE + TILE / 2);
+    enemy.body.updateFromGameObject();
+    enemy.lastCenterKey = cellKey(col, row);
+    enemy.lastMoveX = enemy.x;
+    enemy.lastMoveY = enemy.y;
+    enemy.stuckSince = time;
+    this.tweens.add({
+      targets: enemy,
+      scale: 1.16,
+      duration: 90,
+      yoyo: true,
+      repeat: 4,
+    });
+    enemy.pikachuSparkEvent?.remove(false);
+    enemy.pikachuSparkEvent = this.time.delayedCall(PIKACHU_SPARK_WINDUP, () =>
+      this.firePikachuSpark(enemy, col, row),
+    );
+    return true;
+  }
+
+  firePikachuSpark(enemy, originCol, originRow) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "pikachu") return;
+    const sparks = [];
+    this.currentSparkSourceEnemyId = enemy.enemyId;
+    for (let row = originRow - 2; row <= originRow + 2; row += 1) {
+      for (let col = originCol - 2; col <= originCol + 2; col += 1) {
+        if (col < 1 || col > COLS - 2 || row < 1 || row > ROWS - 2) continue;
+        const offsetCol = col - originCol;
+        const offsetRow = row - originRow;
+        const isCorner = Math.abs(offsetCol) === 2 && Math.abs(offsetRow) === 2;
+        const isCenter = offsetCol === 0 && offsetRow === 0;
+        if (isCorner || isCenter) continue;
+        const key = cellKey(col, row);
+        const visualOnly =
+          this.solidCells.has(key) || this.breakableByCell.has(key) || this.enemyBlockCells.has(key);
+        sparks.push(this.createPikachuSpark(col, row, visualOnly));
+      }
+    }
+    this.currentSparkSourceEnemyId = null;
+    this.time.delayedCall(PIKACHU_SPARK_DURATION, () => {
+      sparks.forEach((spark) => {
+        if (!spark?.active) return;
+        this.tweens.killTweensOf(spark);
+        spark.destroy();
+      });
+      if (!enemy?.active || enemy.dying) return;
+      enemy.pikachuMode = null;
+      enemy.pikachuSparkEvent = null;
+      enemy.pikachuNextSparkAt = this.time.now + PIKACHU_SPARK_COOLDOWN + this.random() * 1400;
+      this.tweens.killTweensOf(enemy);
+      enemy.setScale(1);
+      enemy.setPosition(
+        originCol * TILE + TILE / 2,
+        HUD_HEIGHT + originRow * TILE + TILE / 2,
+      );
+      enemy.body?.setCircle(12, 10, 11);
+      enemy.body?.updateFromGameObject();
+      enemy.lastCenterKey = cellKey(originCol, originRow);
+      enemy.lastMoveX = enemy.x;
+      enemy.lastMoveY = enemy.y;
+      enemy.stuckSince = this.time.now;
+      this.chooseEnemyDirection(enemy, originCol, originRow, true);
+    });
+  }
+
+  createPikachuSpark(col, row, visualOnly = false) {
+    const spark = this.sparks.create(
+      col * TILE + TILE / 2,
+      HUD_HEIGHT + row * TILE + TILE / 2,
+      "electric-spark",
+    );
+    spark.body.setSize(34, 34).setOffset(5, 5);
+    spark.visualOnly = visualOnly;
+    if (visualOnly) spark.body.enable = false;
+    spark.setDepth(visualOnly ? 4 : 8).setAlpha(visualOnly ? 0.55 : 0.94).setScale(0.72);
+    spark.sourceEnemyId = this.currentSparkSourceEnemyId ?? null;
+    this.tweens.add({
+      targets: spark,
+      alpha: 0.38,
+      scale: 1.05,
+      duration: 120,
+      yoyo: true,
+      repeat: -1,
+    });
+    return spark;
+  }
+
+  updateDrone(enemy, time) {
+    if (enemy.droneMode === "air") {
+      this.animateDroneAir(enemy, time);
+      if (time >= (enemy.droneNextModeAt ?? 0)) {
+        this.startDroneLanding(enemy);
+        return true;
+      }
+      return false;
+    }
+    if (enemy.droneMode === "landing" || enemy.droneMode === "takingoff") {
+      return true;
+    }
+    if (enemy.droneMode === "landed") {
+      enemy.setVelocity(0, 0);
+      this.updateDroneTurret(enemy, time);
+      if (time >= (enemy.droneNextModeAt ?? 0)) this.startDroneTakeoff(enemy);
+      return true;
+    }
+    return false;
+  }
+
+  animateDroneAir(enemy, time) {
+    const frame = Math.floor(time / 120) % 2;
+    if (enemy.droneAnimFrame === frame) return;
+    enemy.droneAnimFrame = frame;
+    enemy.setTexture(frame === 0 ? "enemy-drone-air-1" : "enemy-drone-air-2");
+  }
+
+  startDroneLanding(enemy) {
+    if (!enemy?.active || enemy.dying || enemy.droneMode !== "air") return;
+    const cell = this.findDroneLandingCell();
+    enemy.droneMode = "landing";
+    enemy.setVelocity(0, 0);
+    enemy.setDepth(6);
+    this.tweens.add({
+      targets: enemy,
+      x: cell.col * TILE + TILE / 2,
+      y: HUD_HEIGHT + cell.row * TILE + TILE / 2,
+      scale: 0.92,
+      duration: 720,
+      ease: "Sine.InOut",
+      onUpdate: () => enemy.body?.updateFromGameObject(),
+      onComplete: () => this.finishDroneLanding(enemy, cell),
+    });
+  }
+
+  findDroneLandingCell() {
+    const candidates = [];
+    const fallback = [];
+    for (let row = 1; row < ROWS - 1; row += 1) {
+      for (let col = 1; col < COLS - 1; col += 1) {
+        const key = cellKey(col, row);
+        if (
+          this.solidCells.has(key) ||
+          this.breakableByCell.has(key) ||
+          this.bombByCell.has(key) ||
+          this.enemyBlockCells.has(key)
+        ) continue;
+        fallback.push({ col, row });
+        const crossOpen = [
+          cellKey(col + 1, row),
+          cellKey(col - 1, row),
+          cellKey(col, row + 1),
+          cellKey(col, row - 1),
+        ].every(
+          (nextKey) =>
+            !this.solidCells.has(nextKey) &&
+            !this.breakableByCell.has(nextKey) &&
+            !this.bombByCell.has(nextKey) &&
+            !this.enemyBlockCells.has(nextKey),
+        );
+        if (crossOpen) candidates.push({ col, row });
+      }
+    }
+    const pool = candidates.length > 0 ? candidates : fallback;
+    if (pool.length === 0) return { col: Math.floor(COLS / 2), row: Math.floor(ROWS / 2) };
+    return pool[Math.floor(this.random() * pool.length)];
+  }
+
+  finishDroneLanding(enemy, cell) {
+    if (!enemy?.active || enemy.dying) return;
+    enemy.droneMode = "landed";
+    enemy.droneNextModeAt = this.time.now + DRONE_LANDED_DURATION + this.random() * 4500;
+    enemy.droneNextFireAt = this.time.now + 450;
+    enemy.moveDirection = { x: 0, y: 0 };
+    enemy.lastCenterKey = cellKey(cell.col, cell.row);
+    enemy.setScale(1);
+    enemy.setTexture("enemy-drone-landed");
+    enemy.body.setCircle(12, 10, 11);
+    enemy.body.updateFromGameObject();
+  }
+
+  updateDroneTurret(enemy, time) {
+    if (time < (enemy.droneNextFireAt ?? 0)) return;
+    const direction = this.droneLineOfSightDirection(enemy);
+    if (!direction) return;
+    enemy.droneNextFireAt = time + DRONE_FIRE_COOLDOWN;
+    this.fireDroneBullet(enemy, direction);
+  }
+
+  droneLineOfSightDirection(enemy) {
+    const enemyCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const enemyRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const playerCol = Phaser.Math.Clamp(Math.round((this.player.x - TILE / 2) / TILE), 1, COLS - 2);
+    const playerRow = Phaser.Math.Clamp(Math.round((this.player.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    let direction = null;
+    if (playerRow === enemyRow && playerCol !== enemyCol) {
+      direction = { x: Math.sign(playerCol - enemyCol), y: 0 };
+    } else if (playerCol === enemyCol && playerRow !== enemyRow) {
+      direction = { x: 0, y: Math.sign(playerRow - enemyRow) };
+    } else {
+      return null;
+    }
+    let col = enemyCol + direction.x;
+    let row = enemyRow + direction.y;
+    while (col > 0 && col < COLS - 1 && row > 0 && row < ROWS - 1) {
+      const key = cellKey(col, row);
+      if (this.solidCells.has(key) || this.breakableByCell.has(key) || this.enemyBlockCells.has(key)) return null;
+      if (col === playerCol && row === playerRow) return direction;
+      col += direction.x;
+      row += direction.y;
+    }
+    return null;
+  }
+
+  fireDroneBullet(enemy, direction) {
+    if (!enemy?.active || enemy.dying || enemy.droneMode !== "landed") return;
+    const bullet = this.droneBullets.create(
+      enemy.x + direction.x * 18,
+      enemy.y + direction.y * 18,
+      "drone-bullet",
+    );
+    bullet.induceBomb = true;
+    bullet.body.setCircle(5, 17, 17);
+    bullet.setDepth(7);
+    bullet.setVelocity(direction.x * DRONE_BULLET_SPEED, direction.y * DRONE_BULLET_SPEED);
+    bullet.setAngle(direction.x > 0 ? 0 : direction.x < 0 ? 180 : direction.y > 0 ? 90 : -90);
+    this.tweens.add({
+      targets: enemy,
+      scaleX: 1.08,
+      scaleY: 0.92,
+      duration: 70,
+      yoyo: true,
+    });
+  }
+
+  updateGuardBot(enemy, time) {
+    if (enemy.guardBotMode === "firing") return true;
+    if (time < (enemy.guardBotNextFireAt ?? 0)) return false;
+    const direction = enemy.moveDirection;
+    if (!direction || (direction.x === 0 && direction.y === 0)) return false;
+    if (!this.guardBotSeesPlayer(enemy, direction)) return false;
+
+    enemy.guardBotMode = "firing";
+    enemy.setVelocity(0, 0);
+    enemy.setTint(0x8be9ff);
+    enemy.guardBotFireEvent?.remove(false);
+    enemy.guardBotResumeEvent?.remove(false);
+    enemy.guardBotFireEvent = this.time.delayedCall(GUARD_BOT_FIRE_DELAY, () =>
+      this.fireGuardBotBullet(enemy, direction),
+    );
+    enemy.guardBotResumeEvent = this.time.delayedCall(GUARD_BOT_FIRE_DELAY + 420, () =>
+      this.finishGuardBotShot(enemy),
+    );
+    return true;
+  }
+
+  guardBotSeesPlayer(enemy, direction) {
+    const enemyCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const enemyRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const playerCol = Phaser.Math.Clamp(Math.round((this.player.x - TILE / 2) / TILE), 1, COLS - 2);
+    const playerRow = Phaser.Math.Clamp(Math.round((this.player.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    if (direction.x !== 0) {
+      if (playerRow !== enemyRow || Math.sign(playerCol - enemyCol) !== direction.x) return false;
+    } else if (direction.y !== 0) {
+      if (playerCol !== enemyCol || Math.sign(playerRow - enemyRow) !== direction.y) return false;
+    } else {
+      return false;
+    }
+
+    let col = enemyCol + direction.x;
+    let row = enemyRow + direction.y;
+    while (col > 0 && col < COLS - 1 && row > 0 && row < ROWS - 1) {
+      const key = cellKey(col, row);
+      if (
+        this.solidCells.has(key) ||
+        this.breakableByCell.has(key) ||
+        this.bombByCell.has(key) ||
+        this.enemyBlockCells.has(key)
+      ) return false;
+      if (col === playerCol && row === playerRow) return true;
+      col += direction.x;
+      row += direction.y;
+    }
+    return false;
+  }
+
+  fireGuardBotBullet(enemy, direction) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "guardbot") return;
+    enemy.guardBotFireEvent = null;
+    const bullet = this.droneBullets.create(
+      enemy.x + direction.x * 20,
+      enemy.y + direction.y * 20,
+      "robot-bullet",
+    );
+    bullet.induceBomb = false;
+    bullet.body.setCircle(5, 17, 17);
+    bullet.setDepth(7);
+    bullet.setVelocity(direction.x * GUARD_BOT_BULLET_SPEED, direction.y * GUARD_BOT_BULLET_SPEED);
+    bullet.setAngle(direction.x > 0 ? 0 : direction.x < 0 ? 180 : direction.y > 0 ? 90 : -90);
+  }
+
+  finishGuardBotShot(enemy) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "guardbot") return;
+    enemy.guardBotMode = null;
+    enemy.guardBotResumeEvent = null;
+    enemy.clearTint();
+    enemy.guardBotNextFireAt = this.time.now + GUARD_BOT_FIRE_COOLDOWN;
+    const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    this.chooseEnemyDirection(enemy, col, row, true);
+  }
+
+  updateChangeBot(enemy, time) {
+    if (enemy.changeBotMode === "transforming") return true;
+    if (enemy.changeBotMode === "fast") {
+      enemy.setTexture("enemy-changebot-fast");
+      return false;
+    }
+    if (!this.changeBotSeesPlayer(enemy)) return false;
+
+    enemy.changeBotMode = "transforming";
+    enemy.setVelocity(0, 0);
+    enemy.setTint(0xff8fa3);
+    this.tweens.add({
+      targets: enemy,
+      scaleX: 1.18,
+      scaleY: 0.82,
+      duration: 90,
+      yoyo: true,
+      repeat: 3,
+    });
+    enemy.changeBotTransformEvent?.remove(false);
+    enemy.changeBotTransformEvent = this.time.delayedCall(CHANGE_BOT_TRANSFORM_DELAY, () =>
+      this.finishChangeBotTransform(enemy),
+    );
+    return true;
+  }
+
+  changeBotSeesPlayer(enemy) {
+    const enemyCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const enemyRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const playerCol = Phaser.Math.Clamp(Math.round((this.player.x - TILE / 2) / TILE), 1, COLS - 2);
+    const playerRow = Phaser.Math.Clamp(Math.round((this.player.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const sameRow = playerRow === enemyRow;
+    const sameCol = playerCol === enemyCol;
+    if (!sameRow && !sameCol) return false;
+    const distance = sameRow ? Math.abs(playerCol - enemyCol) : Math.abs(playerRow - enemyRow);
+    if (distance > CHANGE_BOT_SIGHT_RANGE) return false;
+    const direction = sameRow
+      ? { x: Math.sign(playerCol - enemyCol), y: 0 }
+      : { x: 0, y: Math.sign(playerRow - enemyRow) };
+    for (let step = 1; step < distance; step += 1) {
+      const key = cellKey(enemyCol + direction.x * step, enemyRow + direction.y * step);
+      if (
+        this.solidCells.has(key) ||
+        this.breakableByCell.has(key) ||
+        this.bombByCell.has(key) ||
+        this.enemyBlockCells.has(key)
+      ) return false;
+    }
+    return true;
+  }
+
+  finishChangeBotTransform(enemy) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "changebot") return;
+    enemy.changeBotMode = "fast";
+    enemy.changeBotTransformEvent = null;
+    enemy.clearTint();
+    this.tweens.killTweensOf(enemy);
+    enemy.setScale(1);
+    enemy.setTexture("enemy-changebot-fast");
+    enemy.moveSpeed = enemy.changeBotFastSpeed;
+    const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    this.chooseEnemyDirection(enemy, col, row, true);
+  }
+
+  updateEscapeShooter(enemy, time) {
+    enemy.setVelocity(0, 0);
+    if (time < (enemy.escapeShooterNextFireAt ?? 0)) return true;
+    const direction = this.escapeShooterLineOfSightDirection(enemy);
+    if (!direction) return true;
+    enemy.escapeShooterNextFireAt = time + ESCAPE_SHOOTER_FIRE_COOLDOWN;
+    this.fireEscapeShooterBullet(enemy, direction);
+    this.tweens.add({
+      targets: enemy,
+      scaleX: 1.12,
+      scaleY: 0.88,
+      duration: 70,
+      yoyo: true,
+    });
+    return true;
+  }
+
+  escapeShooterLineOfSightDirection(enemy) {
+    const enemyCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const enemyRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const playerCol = Phaser.Math.Clamp(Math.round((this.player.x - TILE / 2) / TILE), 1, COLS - 2);
+    const playerRow = Phaser.Math.Clamp(Math.round((this.player.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    let direction = null;
+    if (playerRow === enemyRow && playerCol !== enemyCol) {
+      direction = { x: Math.sign(playerCol - enemyCol), y: 0 };
+    } else if (playerCol === enemyCol && playerRow !== enemyRow) {
+      direction = { x: 0, y: Math.sign(playerRow - enemyRow) };
+    } else {
+      return null;
+    }
+    let col = enemyCol + direction.x;
+    let row = enemyRow + direction.y;
+    while (col > 0 && col < COLS - 1 && row > 0 && row < ROWS - 1) {
+      const key = cellKey(col, row);
+      if (this.solidCells.has(key) || this.breakableByCell.has(key) || this.enemyBlockCells.has(key)) return null;
+      if (col === playerCol && row === playerRow) return direction;
+      col += direction.x;
+      row += direction.y;
+    }
+    return null;
+  }
+
+  fireEscapeShooterBullet(enemy, direction) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "escapeShooter") return;
+    const bullet = this.droneBullets.create(
+      enemy.x + direction.x * 18,
+      enemy.y + direction.y * 18,
+      "robot-bullet",
+    );
+    bullet.induceBomb = false;
+    bullet.body.setCircle(5, 17, 17);
+    bullet.setDepth(7);
+    bullet.setVelocity(direction.x * ESCAPE_SHOOTER_BULLET_SPEED, direction.y * ESCAPE_SHOOTER_BULLET_SPEED);
+    bullet.setAngle(direction.x > 0 ? 0 : direction.x < 0 ? 180 : direction.y > 0 ? 90 : -90);
+  }
+
+  startDroneTakeoff(enemy) {
+    if (!enemy?.active || enemy.dying || enemy.droneMode !== "landed") return;
+    enemy.droneMode = "takingoff";
+    enemy.setTexture("enemy-drone-air-1");
+    enemy.setScale(0.92);
+    this.tweens.add({
+      targets: enemy,
+      scale: 1,
+      duration: 460,
+      ease: "Back.Out",
+      onUpdate: () => enemy.body?.updateFromGameObject(),
+      onComplete: () => {
+        if (!enemy?.active || enemy.dying) return;
+        enemy.droneMode = "air";
+        enemy.droneNextModeAt = this.time.now + DRONE_AIR_DURATION + this.random() * 1800;
+        const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+        const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+        this.chooseEnemyDirection(enemy, col, row, true);
+      },
+    });
+  }
+
+  updateJkTank(enemy, time) {
+    if (enemy.jktankMode === "turning") return true;
+    if (enemy.jktankMode === "arming") return true;
+    if (time < (enemy.jktankNextFireAt ?? 0)) return false;
+    const direction = enemy.moveDirection;
+    if (!direction || (direction.x === 0 && direction.y === 0)) return false;
+    if (!this.jkTankSeesPlayer(enemy, direction)) return false;
+
+    enemy.jktankMode = "arming";
+    enemy.setVelocity(0, 0);
+    enemy.jktankFireEvent?.remove(false);
+    enemy.jktankFireEvent = this.time.delayedCall(JKTANK_FIRE_DELAY, () =>
+      this.fireJkTankShell(enemy, direction),
+    );
+    return true;
+  }
+
+  jkTankSeesPlayer(enemy, direction) {
+    const enemyCol = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const enemyRow = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const playerCol = Phaser.Math.Clamp(Math.round((this.player.x - TILE / 2) / TILE), 1, COLS - 2);
+    const playerRow = Phaser.Math.Clamp(Math.round((this.player.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    if (direction.x !== 0) {
+      if (playerRow !== enemyRow || Math.sign(playerCol - enemyCol) !== direction.x) return false;
+    } else if (direction.y !== 0) {
+      if (playerCol !== enemyCol || Math.sign(playerRow - enemyRow) !== direction.y) return false;
+    } else {
+      return false;
+    }
+
+    let col = enemyCol + direction.x;
+    let row = enemyRow + direction.y;
+    while (col > 0 && col < COLS - 1 && row > 0 && row < ROWS - 1) {
+      const key = cellKey(col, row);
+      if (
+        this.solidCells.has(key) ||
+        this.breakableByCell.has(key) ||
+        this.bombByCell.has(key) ||
+        this.enemyBlockCells.has(key)
+      ) return false;
+      if (col === playerCol && row === playerRow) return true;
+      col += direction.x;
+      row += direction.y;
+    }
+    return false;
+  }
+
+  fireJkTankShell(enemy, direction) {
+    if (!enemy?.active || enemy.dying || enemy.enemyType !== "jktank") return;
+    enemy.jktankMode = null;
+    enemy.jktankNextFireAt = this.time.now + JKTANK_FIRE_COOLDOWN;
+    enemy.jktankFireEvent = null;
+
+    const shell = this.shells.create(
+      enemy.x + direction.x * 22,
+      enemy.y + direction.y * 22,
+      "jktank-shell",
+    );
+    shell.sourceEnemyId = enemy.enemyId;
+    shell.body.setCircle(6, 16, 16);
+    shell.setDepth(7);
+    shell.setVelocity(direction.x * JKTANK_SHELL_SPEED, direction.y * JKTANK_SHELL_SPEED);
+    shell.setAngle(direction.x > 0 ? 0 : direction.x < 0 ? 180 : direction.y > 0 ? 90 : -90);
+    this.chooseEnemyDirection(
+      enemy,
+      Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2),
+      Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2),
+      true,
+    );
+  }
+
+  explodeJkTankShell(shell) {
+    if (!shell?.active || shell.exploded) return;
+    shell.exploded = true;
+    const col = Phaser.Math.Clamp(Math.round((shell.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((shell.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const sourceEnemy = shell.sourceEnemyId ? { enemyId: shell.sourceEnemyId } : null;
+    shell.destroy();
+    const wall = this.breakableByCell.get(cellKey(col, row));
+    if (wall) this.destroyWall(wall);
+    this.createExplosionPattern(col, row, 2, sourceEnemy);
+    this.cameras.main.shake(80, 0.004);
+  }
+
+  jkTankShellTouchBomb(shell, bomb) {
+    if (!shell?.active || !bomb?.active || bomb.exploded) return;
+    this.explodeJkTankShell(shell);
+    this.time.delayedCall(20, () => this.explodeBomb(bomb));
+  }
+
+  destroyDroneBullet(bullet) {
+    if (!bullet?.active) return;
+    bullet.destroy();
+  }
+
+  destroyJkSoldierBullet(bullet) {
+    if (!bullet?.active) return;
+    bullet.destroy();
+  }
+
+  droneBulletTouchBomb(bullet, bomb) {
+    if (!bullet?.active || !bomb?.active || bomb.exploded) return;
+    bullet.destroy();
+    if (!bullet.induceBomb) return;
+    this.time.delayedCall(20, () => this.explodeBomb(bomb));
   }
 
   nearestBombCell(col, row) {
@@ -1504,7 +3372,12 @@ class BlastGame extends Phaser.Scene {
       : Math.abs(playerRow - enemyRow);
     for (let step = 1; step < distance; step += 1) {
       const key = cellKey(enemyCol + direction.x * step, enemyRow + direction.y * step);
-      if (this.solidCells.has(key) || this.breakableByCell.has(key) || this.bombByCell.has(key)) {
+      if (
+        this.solidCells.has(key) ||
+        this.breakableByCell.has(key) ||
+        this.bombByCell.has(key) ||
+        this.enemyBlockCells.has(key)
+      ) {
         return false;
       }
     }
@@ -1660,6 +3533,17 @@ class BlastGame extends Phaser.Scene {
       this.explodeTepodon(enemy);
       return;
     }
+    if (enemy.enemyType === "jktank" && (enemy.jktankMode === "arming" || enemy.jktankMode === "turning")) return;
+    if (enemy.enemyType === "jksoldier" && enemy.jksoldierFireMode === "firing") return;
+    if (enemy.enemyType === "jksoldier" || enemy.enemyType === "jkfire") {
+      enemy.jksoldierFootstepEvent?.remove(false);
+      enemy.jksoldierFootstepEvent = null;
+      enemy.jksoldierFireEvent?.remove(false);
+      enemy.jksoldierFireEvent = null;
+      enemy.jksoldierResumeEvent?.remove(false);
+      enemy.jksoldierResumeEvent = null;
+      enemy.jksoldierFireMode = null;
+    }
     const gridX = (enemy.x - TILE / 2) / TILE;
     const gridY = (enemy.y - HUD_HEIGHT - TILE / 2) / TILE;
     enemy.turnCol = Phaser.Math.Clamp(
@@ -1680,6 +3564,13 @@ class BlastGame extends Phaser.Scene {
       1,
       ROWS - 2,
     );
+    if (enemy.enemyType === "jksoldier" || enemy.enemyType === "jkfire") {
+      enemy.setPosition(
+        enemy.turnCol * TILE + TILE / 2,
+        HUD_HEIGHT + enemy.turnRow * TILE + TILE / 2,
+      );
+      enemy.body.updateFromGameObject();
+    }
     enemy.setVelocity(0, 0);
     enemy.pendingTurn = true;
   }
@@ -1691,6 +3582,7 @@ class BlastGame extends Phaser.Scene {
     const row = Phaser.Math.Clamp(Math.floor((this.player.y - HUD_HEIGHT) / TILE), 1, ROWS - 2);
     const key = cellKey(col, row);
     if (this.bombByCell.has(key)) return;
+    if (this.enemyBlockCells.has(key)) return;
 
     const bomb = this.bombs.create(
       col * TILE + TILE / 2,
@@ -1801,7 +3693,8 @@ class BlastGame extends Phaser.Scene {
       row < ROWS - 1 &&
       !this.solidCells.has(key) &&
       !this.breakableByCell.has(key) &&
-      !this.bombByCell.has(key)
+      !this.bombByCell.has(key) &&
+      !this.enemyBlockCells.has(key)
     );
   }
 
@@ -1840,6 +3733,12 @@ class BlastGame extends Phaser.Scene {
         const col = originCol + dx * distance;
         const row = originRow + dy * distance;
         const key = cellKey(col, row);
+        const enemyBlocker = this.enemyBlockCells.get(key);
+        if (enemyBlocker?.enemyType === "castle") {
+          this.createFlame(col, row, sourceEnemy);
+          break;
+        }
+        if (enemyBlocker?.isCastleRubble || enemyBlocker?.enemyType === "watchtower") break;
         if (this.solidCells.has(key)) break;
         this.createFlame(col, row, sourceEnemy);
 
@@ -1855,7 +3754,7 @@ class BlastGame extends Phaser.Scene {
     });
   }
 
-  createFlame(col, row, sourceEnemy = null) {
+  createFlame(col, row, sourceEnemy = null, lifetime = 440) {
     const flame = this.flames.create(
       col * TILE + TILE / 2,
       HUD_HEIGHT + row * TILE + TILE / 2,
@@ -1870,7 +3769,7 @@ class BlastGame extends Phaser.Scene {
       duration: 75,
       ease: "Back.Out",
     });
-    this.time.delayedCall(440, () => {
+    this.time.delayedCall(lifetime, () => {
       if (!flame.active) return;
       this.tweens.add({
         targets: flame,
@@ -1901,6 +3800,7 @@ class BlastGame extends Phaser.Scene {
         if (wasExit) {
           this.exitOpen = true;
           this.exitSprite.setVisible(true).setDepth(2).setScale(0.1);
+          this.updateExitAppearance();
           this.tweens.add({
             targets: this.exitSprite,
             scale: 1,
@@ -1915,6 +3815,14 @@ class BlastGame extends Phaser.Scene {
   }
 
   enemyTouchBomb(enemy, bomb) {
+    if (enemy?.enemyType === "sparkrover" && bomb?.active && !bomb.exploded) {
+      enemy.setTint(0xffe15c);
+      this.time.delayedCall(20, () => this.explodeBomb(bomb));
+      this.time.delayedCall(180, () => {
+        if (enemy?.active) enemy.clearTint();
+      });
+      return;
+    }
     if (enemy?.enemyType !== "pakunman" || !bomb?.active || bomb.exploded) return;
     this.removeBomb(bomb);
     enemy.setScale(1.25);
@@ -1923,6 +3831,25 @@ class BlastGame extends Phaser.Scene {
       scale: 1,
       duration: 140,
       ease: "Back.Out",
+    });
+  }
+
+  enemyTouchBreakableWall(enemy, wall) {
+    if (enemy?.enemyType !== "teutonic") {
+      this.turnEnemy(enemy);
+      return;
+    }
+    if (!wall?.active || wall.burning || enemy.teutonicBreakEvent) return;
+    enemy.setVelocity(0, 0);
+    this.destroyWall(wall);
+    enemy.teutonicBreakEvent = this.time.delayedCall(TEUTONIC_BREAK_WAIT, () => {
+      if (!enemy?.active || enemy.dying) return;
+      enemy.teutonicBreakEvent = null;
+      const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+      const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+      enemy.setPosition(col * TILE + TILE / 2, HUD_HEIGHT + row * TILE + TILE / 2);
+      enemy.lastCenterKey = cellKey(col, row);
+      this.chooseEnemyDirection(enemy, col, row, true);
     });
   }
 
@@ -1936,6 +3863,9 @@ class BlastGame extends Phaser.Scene {
   }
 
   enemyTouchFlame(enemy, flame) {
+    if (enemy?.enemyType === "watchtower") {
+      return;
+    }
     if (enemy?.enemyType === "bakudaso" && flame?.sourceEnemyId === enemy.enemyId) {
       return;
     }
@@ -1945,11 +3875,27 @@ class BlastGame extends Phaser.Scene {
     if (enemy?.enemyType === "kedama" && flame?.sourceEnemyId === enemy.enemyId) {
       return;
     }
+    if (enemy?.enemyType === "jkfire" && flame?.sourceEnemyId === enemy.enemyId) {
+      return;
+    }
+    if (enemy?.enemyType === "jktank") {
+      if (flame?.sourceEnemyId === enemy.enemyId) return;
+      this.killEnemy(enemy);
+      return;
+    }
+    if (enemy?.enemyType === "drone" && enemy.droneMode === "air") {
+      return;
+    }
+    if (enemy?.enemyType === "shell" && !enemy.shellAwake) {
+      this.awakenShell(enemy);
+      return;
+    }
     this.killEnemy(enemy);
   }
 
   killEnemy(enemy) {
     if (!enemy?.active || enemy.dying) return;
+    if (enemy.nonDefeatable) return;
     if (this.time.now < (enemy.hitCooldownUntil ?? 0)) return;
     if (enemy.enemyType === "bakudaso" && enemy.bakudasoBombMode) {
       this.explodeBakudaso(enemy);
@@ -1959,8 +3905,16 @@ class BlastGame extends Phaser.Scene {
       this.igniteKedama(enemy);
       return;
     }
+    if (enemy.enemyType === "bubble" && !enemy.bubbleSplit) {
+      this.splitBubble(enemy);
+      return;
+    }
+    if (enemy.enemyType === "escapebot" && !enemy.escapeBotSplitUsed) {
+      this.escapeBotSplit(enemy);
+      return;
+    }
     enemy.health = (enemy.health ?? 1) - 1;
-    enemy.hitCooldownUntil = this.time.now + 520;
+    enemy.hitCooldownUntil = this.time.now + ENEMY_HIT_COOLDOWN;
     if (enemy.health > 0) {
       this.tweens.add({
         targets: enemy,
@@ -1975,9 +3929,15 @@ class BlastGame extends Phaser.Scene {
       return;
     }
 
+    if (enemy.enemyType === "castle") {
+      this.defeatCastle(enemy);
+      return;
+    }
+
     enemy.dying = true;
     enemy.body.enable = false;
     enemy.setVelocity(0, 0);
+    this.cleanupEnemyEffects(enemy);
     this.awardEnemyScore(enemy);
     this.tweens.add({
       targets: enemy,
@@ -1987,6 +3947,234 @@ class BlastGame extends Phaser.Scene {
       duration: 220,
       onComplete: () => {
         enemy.destroy();
+        this.updateHud();
+      },
+    });
+  }
+
+  cleanupEnemyEffects(enemy) {
+    if (enemy.enemyType === "pikachu") {
+      enemy.pikachuSparkEvent?.remove(false);
+      enemy.pikachuSparkEvent = null;
+      this.tweens.killTweensOf(enemy);
+      this.sparks?.children?.iterate((spark) => {
+        if (spark?.active && spark.sourceEnemyId === enemy.enemyId) {
+          this.tweens.killTweensOf(spark);
+          spark.destroy();
+        }
+      });
+    }
+    if (enemy.enemyType === "jksoldier" || enemy.enemyType === "jkfire") {
+      enemy.jksoldierFootstepEvent?.remove(false);
+      enemy.jksoldierFootstepEvent = null;
+      enemy.jksoldierFireEvent?.remove(false);
+      enemy.jksoldierFireEvent = null;
+      enemy.jksoldierResumeEvent?.remove(false);
+      enemy.jksoldierResumeEvent = null;
+      enemy.jksoldierFireMode = null;
+      enemy.jkfireBreathing = false;
+      enemy.jkfireFlames?.forEach((flame) => {
+        if (flame?.active) flame.destroy();
+      });
+      enemy.jkfireFlames = [];
+    }
+    if (enemy.enemyType === "jktank" || enemy.enemyType === "hq") {
+      enemy.jktankFireEvent?.remove(false);
+      enemy.jktankFireEvent = null;
+      enemy.jktankTurnEvent?.remove(false);
+      enemy.jktankTurnEvent = null;
+      enemy.jktankMode = null;
+    }
+    if (enemy.enemyType === "castle") {
+      enemy.castleSummonEvent?.remove(false);
+      enemy.castleSummonEvent = null;
+    }
+    if (enemy.enemyType === "teutonic") {
+      enemy.teutonicBreakEvent?.remove(false);
+      enemy.teutonicBreakEvent = null;
+    }
+    if (enemy.enemyType === "guardbot") {
+      enemy.guardBotFireEvent?.remove(false);
+      enemy.guardBotFireEvent = null;
+      enemy.guardBotResumeEvent?.remove(false);
+      enemy.guardBotResumeEvent = null;
+      enemy.guardBotMode = null;
+      enemy.clearTint();
+    }
+    if (enemy.enemyType === "changebot") {
+      enemy.changeBotTransformEvent?.remove(false);
+      enemy.changeBotTransformEvent = null;
+      enemy.clearTint();
+      this.tweens.killTweensOf(enemy);
+    }
+  }
+
+  defeatCastle(enemy) {
+    if (!enemy?.active || enemy.dying) return;
+    enemy.dying = true;
+    enemy.body.enable = false;
+    enemy.setVelocity(0, 0);
+    this.cleanupEnemyEffects(enemy);
+    this.awardEnemyScore(enemy);
+    const rubble = this.add
+      .image(enemy.x, enemy.y, "castle-rubble")
+      .setDisplaySize(TILE * 3, TILE * 3)
+      .setDepth(3);
+    rubble.isCastleRubble = true;
+    this.rubbles?.add(rubble);
+    rubble.blockCells = enemy.blockCells ?? [];
+    rubble.blockCells.forEach(({ col, row }) => {
+      this.enemyBlockCells.set(cellKey(col, row), rubble);
+    });
+    this.tweens.add({
+      targets: enemy,
+      alpha: 0,
+      scale: 1.08,
+      duration: 180,
+      onComplete: () => {
+        enemy.destroy();
+        this.updateHud();
+      },
+    });
+  }
+
+  splitBubble(enemy) {
+    if (!enemy?.active || enemy.dying) return;
+    const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const directions = this.availableEnemyDirections(enemy, col, row);
+    const spawnDirections =
+      directions.length >= 2 ? directions.slice(0, 2) : [{ x: -1, y: 0 }, { x: 1, y: 0 }];
+
+    enemy.dying = true;
+    enemy.body.enable = false;
+    enemy.setVelocity(0, 0);
+    this.tweens.add({
+      targets: enemy,
+      alpha: 0,
+      scale: 1.35,
+      duration: 120,
+      onComplete: () => {
+        enemy.destroy();
+        spawnDirections.forEach((direction) => {
+          const targetCol = Phaser.Math.Clamp(col + direction.x, 1, COLS - 2);
+          const targetRow = Phaser.Math.Clamp(row + direction.y, 1, ROWS - 2);
+          const key = cellKey(targetCol, targetRow);
+          const canUseCell =
+            !this.solidCells.has(key) &&
+            !this.breakableByCell.has(key) &&
+            !this.bombByCell.has(key) &&
+            !this.enemyBlockCells.has(key);
+          const childCol = canUseCell ? targetCol : col;
+          const childRow = canUseCell ? targetRow : row;
+          const child = this.enemies.create(
+            childCol * TILE + TILE / 2,
+            HUD_HEIGHT + childRow * TILE + TILE / 2,
+            "enemy-bubble-small",
+          );
+          child.enemyId = this.nextEnemyId;
+          this.nextEnemyId += 1;
+          child.enemyType = "bubble";
+          child.bubbleSplit = true;
+          child.maxHealth = 1;
+          child.health = 1;
+          child.moveSpeed = Math.max(58, Math.round(enemy.baseMoveSpeed * 1.08));
+          child.baseMoveSpeed = child.moveSpeed;
+          child.moveDirection = { x: 0, y: 0 };
+          child.lastCenterKey = cellKey(childCol, childRow);
+          child.lastMoveX = child.x;
+          child.lastMoveY = child.y;
+          child.stuckSince = this.time.now;
+          child.pendingTurn = false;
+          child.nextRetryAt = 0;
+          child.hitCooldownUntil = this.time.now + BUBBLE_SPLIT_SPAWN_COOLDOWN;
+          child.body.setCircle(9, 13, 13);
+          child.setDepth(5).setAlpha(0.78).setScale(0.9);
+          this.chooseEnemyDirection(child, childCol, childRow, true);
+        });
+        this.updateHud();
+      },
+    });
+  }
+
+  escapeBotSplit(enemy) {
+    if (!enemy?.active || enemy.dying) return;
+    const col = Phaser.Math.Clamp(Math.round((enemy.x - TILE / 2) / TILE), 1, COLS - 2);
+    const row = Phaser.Math.Clamp(Math.round((enemy.y - HUD_HEIGHT - TILE / 2) / TILE), 1, ROWS - 2);
+    const directions = this.availableEnemyDirections(enemy, col, row);
+    const spawnDirections =
+      directions.length >= 2 ? directions.slice(0, 2) : [{ x: -1, y: 0 }, { x: 1, y: 0 }];
+
+    enemy.escapeBotSplitUsed = true;
+    enemy.dying = true;
+    enemy.body.enable = false;
+    enemy.setVelocity(0, 0);
+    this.cleanupEnemyEffects(enemy);
+    this.tweens.add({
+      targets: enemy,
+      alpha: 0,
+      scale: 0.35,
+      duration: 150,
+      onComplete: () => {
+        enemy.destroy();
+        const childSpecs = [
+          {
+            type: "escapeShooter",
+            texture: "enemy-escape-shooter",
+            speed: 0,
+            setup: (child) => {
+              child.body.setCircle(9, 13, 13);
+              child.escapeShooterNextFireAt = this.time.now + 450;
+            },
+          },
+          {
+            type: "escapeHunter",
+            texture: "enemy-escape-hunter",
+            speed: Math.max(105, Math.round(enemy.baseMoveSpeed * 1.35)),
+            setup: (child) => child.body.setCircle(9, 13, 13),
+          },
+        ];
+        childSpecs.forEach((spec, index) => {
+          const direction = spawnDirections[index] ?? spawnDirections[0] ?? { x: 0, y: 0 };
+          const targetCol = Phaser.Math.Clamp(col + direction.x, 1, COLS - 2);
+          const targetRow = Phaser.Math.Clamp(row + direction.y, 1, ROWS - 2);
+          const key = cellKey(targetCol, targetRow);
+          const canUseCell =
+            !this.solidCells.has(key) &&
+            !this.breakableByCell.has(key) &&
+            !this.bombByCell.has(key) &&
+            !this.enemyBlockCells.has(key);
+          const childCol = canUseCell ? targetCol : col;
+          const childRow = canUseCell ? targetRow : row;
+          const child = this.enemies.create(
+            childCol * TILE + TILE / 2,
+            HUD_HEIGHT + childRow * TILE + TILE / 2,
+            spec.texture,
+          );
+          child.enemyId = this.nextEnemyId;
+          this.nextEnemyId += 1;
+          child.enemyType = spec.type;
+          child.escapeBotSplitUsed = true;
+          child.maxHealth = 1;
+          child.health = 1;
+          child.moveSpeed = spec.speed;
+          child.baseMoveSpeed = child.moveSpeed;
+          child.moveDirection = { x: 0, y: 0 };
+          child.lastCenterKey = cellKey(childCol, childRow);
+          child.lastMoveX = child.x;
+          child.lastMoveY = child.y;
+          child.stuckSince = this.time.now;
+          child.pendingTurn = false;
+          child.nextRetryAt = 0;
+          child.hitCooldownUntil = this.time.now + ESCAPE_BOT_CHILD_COOLDOWN;
+          spec.setup(child);
+          child.setDepth(5).setScale(0.92);
+          if (child.enemyType === "escapeShooter") {
+            child.setVelocity(0, 0);
+          } else {
+            this.chooseEnemyDirection(child, childCol, childRow, true);
+          }
+        });
         this.updateHud();
       },
     });
@@ -2002,6 +4190,24 @@ class BlastGame extends Phaser.Scene {
       bakudaso: 300,
       kedama: 400,
       tepodon: 500,
+      jksoldier: 100,
+      jktank: 100,
+      hq: 700,
+      jkfire: 380,
+      karambit: 130,
+      castle: 900,
+      teutonic: 650,
+      crab: 120,
+      pikachu: 450,
+      bubble: 180,
+      shell: 260,
+      drone: 600,
+      guardbot: 520,
+      sparkrover: 320,
+      changebot: 560,
+      escapebot: 420,
+      escapeShooter: 260,
+      escapeHunter: 260,
     }[type] ?? 100;
   }
 
@@ -2043,7 +4249,7 @@ class BlastGame extends Phaser.Scene {
   igniteKedama(enemy) {
     if (!enemy?.active || enemy.kedamaBurning || enemy.kedamaExploding) return;
     enemy.kedamaBurning = true;
-    enemy.hitCooldownUntil = this.time.now + 520;
+    enemy.hitCooldownUntil = this.time.now + ENEMY_HIT_COOLDOWN;
     enemy.setTexture("enemy-kedama-burning");
     enemy.moveSpeed = Math.max(enemy.baseMoveSpeed * 2.35, this.stageConfig.speed + 105);
     enemy.setAlpha(1).setScale(1.08);
@@ -2189,7 +4395,7 @@ class BlastGame extends Phaser.Scene {
   }
 
   checkExit() {
-    if (!this.exitOpen || this.enemies.countActive(true) > 0) return;
+    if (!this.exitOpen || this.remainingEnemyCount() > 0) return;
     const distance = Phaser.Math.Distance.Between(
       this.player.x,
       this.player.y,
@@ -2859,9 +5065,23 @@ class BlastGame extends Phaser.Scene {
   updateHud() {
     if (!this.stageText) return;
     this.stageText.setText(`STAGE ${String(this.stageIndex + 1).padStart(2, "0")}`);
-    this.enemyText.setText(`ENEMY  ${this.enemies?.countActive(true) ?? 0}`);
+    this.enemyText.setText(`ENEMY  ${this.remainingEnemyCount()}`);
     const heart = this.heartCharges > 0 ? ` H${this.heartCharges}` : "";
     this.infoText.setText(`LIFE ${this.lives}${heart}   SCORE ${this.score}`);
+    this.updateExitAppearance();
+  }
+
+  remainingEnemyCount() {
+    if (!this.enemies) return 0;
+    return this.enemies
+      .getChildren()
+      .filter((enemy) => enemy?.active && !enemy.nonDefeatable && !enemy.dying).length;
+  }
+
+  updateExitAppearance() {
+    if (!this.exitSprite) return;
+    const allEnemiesDefeated = this.remainingEnemyCount() === 0;
+    this.exitSprite.setTexture(this.exitOpen && allEnemiesDefeated ? "exit-clear" : "exit-hidden");
   }
 }
 
@@ -3099,7 +5319,7 @@ function startDomOpening() {
 }
 
 if (new URLSearchParams(window.location.search).has("skipOp")) {
-  startPhaserGame();
+  window.__superKomatsuGame = startPhaserGame();
 } else {
   startDomOpening();
 }
