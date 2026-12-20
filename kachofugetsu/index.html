@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172423"><meta name="description" content="花鳥風月。デッキを育て、領土を広げる同時解決型の戦略ゲーム。"><title>花鳥風月タクティクスR | v2.20.0</title><meta property="og:type" content="website"><meta property="og:title" content="花鳥風月タクティクスR"><meta property="og:description" content="手札を使って兵を送り、4つの塔をめぐって戦う同時進行の戦略ゲーム。PCブラウザで遊べます。AI戦・2〜5人対戦に対応。"><style>:root{color-scheme:dark;--bg:#13201f;--panel:#1b2a28;--panel-up:#243431;--line:#35443e;--ink:#f3efdf;--muted:#a1afa6;--gold:#d9ba7b;--gold-dark:#ae8a4f;--cyan:#87c8cb;--red:#df9488;--serif:'Yu Mincho','Hiragino Mincho ProN',serif;--sans:'Yu Gothic UI',Meiryo,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--sans);font-size:16px;background:var(--bg);color:var(--ink)}button,a,input,select{font:inherit}button{color:inherit;background:var(--panel-up);border:1px solid var(--line);border-radius:5px;padding:10px 15px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}button:hover:not(:disabled){background:#31453f;border-color:#8e987f}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}button svg{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.quiet{border-color:transparent;background:transparent;color:var(--muted)}.gold-button{background:var(--gold);border-color:var(--gold);color:#202a23;font-weight:700}.gold-button:hover:not(:disabled){background:#edce90;border-color:#edce90}.icon-button{padding:6px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%}kbd{font-size:11px;border:1px solid currentColor;border-radius:3px;padding:1px 4px;font-family:inherit;opacity:.55;margin-left:16px}#game-shell{height:100dvh;min-height:650px;display:grid;grid-template-rows:88px minmax(0,1fr) 228px 34px;max-width:2200px;margin:auto}.topbar{display:flex;align-items:center;padding:0 26px;gap:34px;border-bottom:1px solid var(--line);background:#192624}.brand{text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px;flex-shrink:0}.brand-mark{height:43px;width:43px;display:grid;place-items:center;border:1px solid var(--gold-dark);color:var(--gold);font-family:var(--serif);font-size:25px;transform:rotate(-5deg)}.brand strong{font:25px var(--serif);letter-spacing:6px;display:block}.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:5px;margin-top:3px}.resources{display:flex;flex:1;justify-content:center}.resource{display:flex;align-items:center;gap:12px;padding:0 23px;border-left:1px solid var(--line);min-width:113px}.resource:first-child{border-left:0}.resource>.resource-icon{color:var(--gold);display:flex}.resource svg{width:23px;height:23px}.resource.mana>.resource-icon{color:var(--cyan)}.resource.ap>.resource-icon{color:#b2c394}.resource small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.resource strong{font:25px Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}.resource strong em{font:13px var(--sans);font-style:normal;color:var(--muted);margin-left:5px}.resource.warning strong{color:#f0a38b}.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.header-actions>.quiet:not(.icon-button){font-size:13px;padding:8px}.workspace{display:grid;grid-template-columns:76px minmax(0,1fr) 322px;min-height:0}.rail{background:#172321;border-right:1px solid var(--line);display:flex;align-items:stretch;flex-direction:column;padding:22px 7px 10px;gap:10px}.rail-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#85968b;position:relative;min-height:63px;padding:8px 0;font-size:12px}.rail-button.active{background:#2a3830;color:var(--gold)}.rail-button.active:before{content:'';position:absolute;left:-7px;top:15px;bottom:15px;background:var(--gold);width:3px}.rail-icon svg{width:23px;height:23px}.count-badge{display:inline-grid;place-items:center;margin-left:3px;min-width:16px;height:16px;border-radius:50%;font-size:10px;background:#3c4b3f;color:var(--gold)}.rail-divider{height:1px;background:var(--line);margin:9px 12px}.rail-bottom{font:15px var(--serif);line-height:1.7;color:#708378;margin:auto auto 10px;text-align:center}.map-area{display:flex;flex-direction:column;min-width:0;min-height:0;background:#172321}.map-topline{display:flex;align-items:center;justify-content:space-between;padding:16px 27px 10px;gap:15px;flex-shrink:0}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}h1{font:23px var(--serif);letter-spacing:3px;margin:4px 0 0}h1 small{font:12px var(--sans);color:#87988c;letter-spacing:1px;margin-left:12px}.phase-pill{display:flex;gap:10px;align-items:center;font-size:12px;color:#bfd0be}.phase-pill i{width:6px;height:6px;background:#aec49b;border-radius:50%;box-shadow:0 0 10px #a8c39155}.phase-pill strong{border-left:1px solid var(--line);padding-left:12px;font:13px Georgia,serif;letter-spacing:1px;color:var(--gold)}#map-surface{position:relative;flex:1;min-height:0;margin:0 15px 0 17px;overflow:hidden;background:radial-gradient(ellipse at center,#3d4b3a 0,#29392f 55%,#1b2924 100%);border:1px solid #485345;border-radius:7px;box-shadow:inset 0 0 80px #070e0b80}#map-surface:after{content:'';position:absolute;inset:6px;border:1px solid #cbb98420;pointer-events:none;border-radius:3px}#battle-map{display:block;width:100%;height:100%;touch-action:none;user-select:none;cursor:grab}#battle-map.dragging{cursor:grabbing}.map-tile{cursor:pointer;outline:0}.map-tile .tile-ground{stroke:#182b23;stroke-width:3;transition:filter .15s}.map-tile:hover .tile-ground{filter:brightness(1.22)}.map-tile .territory-stroke{fill:none;stroke-width:2;stroke:#e4d6ab40;pointer-events:none}.map-tile.owned .territory-stroke{stroke:var(--army);stroke-width:3}.map-tile.enemy .territory-stroke{stroke:#dc8b7d;stroke-width:3}.map-tile.selected .territory-stroke{stroke:#ffe0a0;stroke-width:4}.map-tile.reachable .territory-stroke{stroke:#b5e7b4;stroke-width:4;stroke-dasharray:5 3}.map-tile.targetable .territory-stroke{stroke:#f4dc96;stroke-width:4}.tile-label{font:10px var(--sans);fill:#e5deca;text-anchor:middle;paint-order:stroke;stroke:#13211b;stroke-width:1.8px;stroke-linejoin:round;pointer-events:none}.tile-income{pointer-events:none}
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172423"><meta name="description" content="花鳥風月。デッキを育て、領土を広げる同時解決型の戦略ゲーム。"><title>花鳥風月タクティクスR | v2.20.1</title><meta property="og:type" content="website"><meta property="og:title" content="花鳥風月タクティクスR"><meta property="og:description" content="手札を使って兵を送り、4つの塔をめぐって戦う同時進行の戦略ゲーム。PCブラウザで遊べます。AI戦・2〜5人対戦に対応。"><style>:root{color-scheme:dark;--bg:#13201f;--panel:#1b2a28;--panel-up:#243431;--line:#35443e;--ink:#f3efdf;--muted:#a1afa6;--gold:#d9ba7b;--gold-dark:#ae8a4f;--cyan:#87c8cb;--red:#df9488;--serif:'Yu Mincho','Hiragino Mincho ProN',serif;--sans:'Yu Gothic UI',Meiryo,sans-serif}*{box-sizing:border-box}body{margin:0;font-family:var(--sans);font-size:16px;background:var(--bg);color:var(--ink)}button,a,input,select{font:inherit}button{color:inherit;background:var(--panel-up);border:1px solid var(--line);border-radius:5px;padding:10px 15px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}button:hover:not(:disabled){background:#31453f;border-color:#8e987f}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}button svg{width:20px;height:20px;vertical-align:middle;flex-shrink:0}.quiet{border-color:transparent;background:transparent;color:var(--muted)}.gold-button{background:var(--gold);border-color:var(--gold);color:#202a23;font-weight:700}.gold-button:hover:not(:disabled){background:#edce90;border-color:#edce90}.icon-button{padding:6px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%}kbd{font-size:11px;border:1px solid currentColor;border-radius:3px;padding:1px 4px;font-family:inherit;opacity:.55;margin-left:16px}#game-shell{height:100dvh;min-height:650px;display:grid;grid-template-rows:88px minmax(0,1fr) 228px 34px;max-width:2200px;margin:auto}.topbar{display:flex;align-items:center;padding:0 26px;gap:34px;border-bottom:1px solid var(--line);background:#192624}.brand{text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px;flex-shrink:0}.brand-mark{height:43px;width:43px;display:grid;place-items:center;border:1px solid var(--gold-dark);color:var(--gold);font-family:var(--serif);font-size:25px;transform:rotate(-5deg)}.brand strong{font:25px var(--serif);letter-spacing:6px;display:block}.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:5px;margin-top:3px}.resources{display:flex;flex:1;justify-content:center}.resource{display:flex;align-items:center;gap:12px;padding:0 23px;border-left:1px solid var(--line);min-width:113px}.resource:first-child{border-left:0}.resource>.resource-icon{color:var(--gold);display:flex}.resource svg{width:23px;height:23px}.resource.mana>.resource-icon{color:var(--cyan)}.resource.ap>.resource-icon{color:#b2c394}.resource small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.resource strong{font:25px Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}.resource strong em{font:13px var(--sans);font-style:normal;color:var(--muted);margin-left:5px}.resource.warning strong{color:#f0a38b}.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.header-actions>.quiet:not(.icon-button){font-size:13px;padding:8px}.workspace{display:grid;grid-template-columns:76px minmax(0,1fr) 322px;min-height:0}.rail{background:#172321;border-right:1px solid var(--line);display:flex;align-items:stretch;flex-direction:column;padding:22px 7px 10px;gap:10px}.rail-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:#85968b;position:relative;min-height:63px;padding:8px 0;font-size:12px}.rail-button.active{background:#2a3830;color:var(--gold)}.rail-button.active:before{content:'';position:absolute;left:-7px;top:15px;bottom:15px;background:var(--gold);width:3px}.rail-icon svg{width:23px;height:23px}.count-badge{display:inline-grid;place-items:center;margin-left:3px;min-width:16px;height:16px;border-radius:50%;font-size:10px;background:#3c4b3f;color:var(--gold)}.rail-divider{height:1px;background:var(--line);margin:9px 12px}.rail-bottom{font:15px var(--serif);line-height:1.7;color:#708378;margin:auto auto 10px;text-align:center}.map-area{display:flex;flex-direction:column;min-width:0;min-height:0;background:#172321}.map-topline{display:flex;align-items:center;justify-content:space-between;padding:16px 27px 10px;gap:15px;flex-shrink:0}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}h1{font:23px var(--serif);letter-spacing:3px;margin:4px 0 0}h1 small{font:12px var(--sans);color:#87988c;letter-spacing:1px;margin-left:12px}.phase-pill{display:flex;gap:10px;align-items:center;font-size:12px;color:#bfd0be}.phase-pill i{width:6px;height:6px;background:#aec49b;border-radius:50%;box-shadow:0 0 10px #a8c39155}.phase-pill strong{border-left:1px solid var(--line);padding-left:12px;font:13px Georgia,serif;letter-spacing:1px;color:var(--gold)}#map-surface{position:relative;flex:1;min-height:0;margin:0 15px 0 17px;overflow:hidden;background:radial-gradient(ellipse at center,#3d4b3a 0,#29392f 55%,#1b2924 100%);border:1px solid #485345;border-radius:7px;box-shadow:inset 0 0 80px #070e0b80}#map-surface:after{content:'';position:absolute;inset:6px;border:1px solid #cbb98420;pointer-events:none;border-radius:3px}#battle-map{display:block;width:100%;height:100%;touch-action:none;user-select:none;cursor:grab}#battle-map.dragging{cursor:grabbing}.map-tile{cursor:pointer;outline:0}.map-tile .tile-ground{stroke:#182b23;stroke-width:3;transition:filter .15s}.map-tile:hover .tile-ground{filter:brightness(1.22)}.map-tile .territory-stroke{fill:none;stroke-width:2;stroke:#e4d6ab40;pointer-events:none}.map-tile.owned .territory-stroke{stroke:var(--army);stroke-width:3}.map-tile.enemy .territory-stroke{stroke:#dc8b7d;stroke-width:3}.map-tile.selected .territory-stroke{stroke:#ffe0a0;stroke-width:4}.map-tile.reachable .territory-stroke{stroke:#b5e7b4;stroke-width:4;stroke-dasharray:5 3}.map-tile.targetable .territory-stroke{stroke:#f4dc96;stroke-width:4}.tile-label{font:10px var(--sans);fill:#e5deca;text-anchor:middle;paint-order:stroke;stroke:#13211b;stroke-width:1.8px;stroke-linejoin:round;pointer-events:none}.tile-income{pointer-events:none}
 .tile-resource.boot{color:#dccfb4}
 .tile-resource.boot .tile-resource-icon{fill:currentColor;stroke:none}
 .tile-resource.boot.costly,.tile-resource.boot.costly .tile-resource-value{color:#ffc280;fill:currentColor}
@@ -347,6 +347,8 @@ body.title-mode{overflow:hidden;min-width:0}
  #title-screen button{min-height:36px;font-size:14px}
  #game-title{margin-bottom:4vh}
 }
+
+.legend-skill{font-weight:700;color:var(--gold);white-space:nowrap}
 </style><style>/* Combat is a projection of the report. The board is already settled. */
 [data-army-color=blue]{--faction:#82acff;--tint:#2452bd}
 .march-dialog{width:min(96vw,132dvh);max-width:96vw;max-height:97dvh;overflow:hidden;background:radial-gradient(ellipse,#3d4b3a,#172620 80%);border-color:#ab946b}
@@ -2503,7 +2505,7 @@ class ClassicGame {
   const pl=this.player(u.p);
   if(this.s.phase==='finished'){pl.discard.push(u.card);continue;}
   pl.hand.push(u.card);
-  this.log('森影のフィオナが通常ドローに加えて手札に戻りました。','info',null,[u.p]);
+  this.log('森影のフィオナの「'+LEGEND_SKILLS['skill.hit_and_away']+'」で、通常ドローに加えて手札に戻りました。','info',null,[u.p]);
  }
  return this.s.report;
  }
@@ -2579,7 +2581,7 @@ class ClassicGame {
      const cast=attack?attackMagic:defenseMagic,amount=armyBonus(skill,attack);
     if(!amount||!initial.some(x=>x.p===u.p&&attacks(x)===attack))continue;
      cast.set(u.p,(cast.get(u.p)||0)+amount);
-     effects.push(battleArmyName(u.p,this.neutral)+'・'+d.name+'：自軍全員の'+(attack?'ATK':'DEF')+'＋'+amount);
+     effects.push(battleArmyName(u.p,this.neutral)+'・'+d.name+(LEGEND_SKILLS[skill]?'「'+LEGEND_SKILLS[skill]+'」':'')+'：自軍全員の'+(attack?'ATK':'DEF')+'＋'+amount);
     }
    }
    const shot=/^skill.ranged_shot_(\d)$/.exec(skill);
@@ -2592,7 +2594,7 @@ class ClassicGame {
    }
    if(skill==='skill.battle_start_damage_all_1'){
     for(const target of initial)hit(u,target,1);
-    effects.push('ドラゴンの炎：敵味方全員に1ダメージ');
+    effects.push('レッドドラゴン「'+LEGEND_SKILLS[skill]+'」：敵味方全員に1ダメージ');
    }
   }
  }
@@ -2622,7 +2624,10 @@ class ClassicGame {
   if(attacking?u.boost==='charge'||u.boost==='hunt':u.boost==='formation')value+=this.cardBonus(u,againstMob);
   if(!attacking&&!arriving(u))value+=BUILDINGS[this.activeBuilding(t)]?.defense||0;
   if(!attacking)for(const ally of t.units){
-   if(ally.p===u.p&&!arriving(ally)&&!attacks(ally)&&this.unitDef(ally).skills.includes('skill.immovable_formation_2'))value+=2;
+   if(ally.p===u.p&&!arriving(ally)&&!attacks(ally)&&this.unitDef(ally).skills.includes('skill.immovable_formation_2')){
+    value+=2;
+    effects.push('第'+(duels.length+1)+'戦　ヘルガ「'+LEGEND_SKILLS['skill.immovable_formation_2']+'」　'+d.name+'のDEF ＋2');
+   }
   }
   // Shatter affects only the DEF used against this opponent, including support.
   if(!attacking&&value>0&&this.unitDef(opponent).skills.includes('skill.shatter_2')){
@@ -2654,7 +2659,7 @@ class ClassicGame {
     winner.growth+=2;
     bp.set(winner.id,bp.get(winner.id)+2);
     remaining+=2;
-    effects.push('ガルムの首狩り：永続BP +2');
+    effects.push('ガルム「'+LEGEND_SKILLS['skill.kill_growth_2']+'」：永続BP +2');
    }
    power.set(winner.id,remaining);
   }
@@ -2890,6 +2895,24 @@ class Game extends ClassicGame{
 }
 
 // Presentation metadata does not change card rules or saved matches.
+const LEGEND_SKILLS=Object.freeze({
+ 'skill.kill_growth_2':'魂喰い',
+ 'skill.immovable_formation_2':'不動の陣',
+ 'skill.hit_and_away':'木隠れ',
+ 'skill.battle_start_damage_all_1':'紅蓮の息吹',
+ 'skill.army_saint_2':'希望の聖歌',
+ 'skill.vanguard':'先駆け'
+});
+function legendSkillName(unit){
+ return unit?.skills?.map(key=>LEGEND_SKILLS[key]).filter(Boolean).join('・')??'';
+}
+function skillDescription(unit,text,esc){
+ const name=legendSkillName(unit);
+ if(!name)return esc(text);
+ // Selia's original rules text already starts with her skill name.
+ const body=text.startsWith(name+'。')?text.slice(name.length+1):text;
+ return `<b class="legend-skill">${esc(name)}</b>　${esc(body)}`;
+}
 const CARD_CATEGORIES={
  unit:{id:'unit',label:'ユニット',icon:'sword',color:'#d8b85b'},
  economy:{id:'economy',label:'経済',icon:'gold',color:'#77b88a'},
@@ -3372,7 +3395,7 @@ function roundView(r,frames,i,ctx){
  const nth=i+(frames[0].opening?0:1);
  const growth=winner!==null&&!f.opening?f.remaining-Math.abs(f.left.power-f.right.power):0;
  const result=f.opening?`先制で${r.openingLosses}体撃破`:winner===null?'相討ち':
-  `${battleArmyName(winner,r.neutral)}が勝ち残り　残存戦闘力 ${f.remaining}${growth>0?'（成長＋'+growth+'）':''}`;
+  `${battleArmyName(winner,r.neutral)}が勝ち残り　残存戦闘力 ${f.remaining}${growth>0?'（'+LEGEND_SKILLS['skill.kill_growth_2']+'＋'+growth+'）':''}`;
  const notes=i===0?r.effects.slice(0,r.openingEffects):[];
  const range=!f.opening&&r.duels[nth-1]?.noteRange;
  if(range)notes.push(...r.effects.slice(...range));
@@ -3822,7 +3845,7 @@ function bookEntries(page,g,p,{asset,esc}){
   const stats=u?`<div class="codex-stats">${[['BP',u.bp],['攻',u.atk],['守',u.def],['移',u.move]].map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')}</div><strong>維持 ${u.gold}G　配置中 ${u.mana}M</strong>`:
     `<strong>使用 0AP　${c.effect?'同名は毎ターン1回':'回数制限なし'}</strong>`;
   const power=u?(u.text||(u.atk>u.def?'進攻時の戦闘力は'+(u.bp+u.atk)+'。':u.def>u.atk?'防衛時の戦闘力は'+(u.bp+u.def)+'。':'野戦でもBP'+u.bp+'で戦います。')):c.text;
-  return entry(kind.id,asset(c.art),c.name,label,`${stats}<p>${esc(power)}</p>`,
+  return entry(kind.id,asset(c.art),c.name,label,`${stats}<p>${skillDescription(u,power,esc)}</p>`,
    `<b class="book-gold">${c.gold}G ＋ 1AP${c.mana?' ／ 要空き '+c.mana+'M':''}</b><br>${esc(info.condition)}${g.deploymentLabel(c)?'<br>'+esc(g.deploymentLabel(c)):''}<br><span class="${info.ok?'book-ok':''}">${info.ok&&!g.player(p).ready?'購入可能':g.s.winner!==null?'対局終了':g.player(p).ready?'準備完了中':esc(info.reasons.join(' / '))}</span>`);
  }).join('');
 }
@@ -4306,7 +4329,7 @@ viewer=game.s.activePlayer;
 const faction=p=>game.armyName(p)+'の軍勢';
 const locked=()=>busy||ended()||game.player(viewer).ready||!!(online&&(!online.connected||waitingSeats().length||online.pending));
 function message(text,error=false){$('#message').textContent=text;$('#message').style.color=error?'#f0b39c':'';}
-function updateSaveStatus(){const status=terrainStatus(game.s.tiles);$('#save-state').textContent=(storageOK?'自動保存済み':'保存不可・メニューから書き出せます')+(game.s.opening?' · 地形＋拠点配置版 v2.20.0':' · 旧ルールで継続中');if(online)$('#save-state').textContent=!online.connected?'切断中 · メニューから再接続':online.host?(storageOK?'主催 · 自動保存済み':'主催 · 保存不可'):'参加中 · ホスト管理';$('#save-state').title=status.summary;$('#terrain-warning').hidden=!status.warning;$('#terrain-warning').textContent=status.warning;}
+function updateSaveStatus(){const status=terrainStatus(game.s.tiles);$('#save-state').textContent=(storageOK?'自動保存済み':'保存不可・メニューから書き出せます')+(game.s.opening?' · 地形＋拠点配置版 v2.20.1':' · 旧ルールで継続中');if(online)$('#save-state').textContent=!online.connected?'切断中 · メニューから再接続':online.host?(storageOK?'主催 · 自動保存済み':'主催 · 保存不可'):'参加中 · ホスト管理';$('#save-state').title=status.summary;$('#terrain-warning').hidden=!status.warning;$('#terrain-warning').textContent=status.warning;}
 function save(resolved=false,ack=0,sender=0){
  if(online&&!online.host)return;
  if(!online)hasMatch=true;
@@ -4325,10 +4348,10 @@ const allOwnUnits=()=>game.s.tiles.flatMap(t=>t.units).filter(u=>u.p===viewer);
 const label=t=>territoryName(t.id);
 const tierLabel=c=>c.legend?'LEGEND':c.unit?'TIER '+c.tier:cardCategory(c).label;
 const skillNames={
- 'skill.vanguard':'先駆け','skill.mercenary':'傭兵・使い捨て','skill.shatter_2':'破砕（相手のDEF −2）',
- 'skill.flying':'飛行','skill.kill_growth_2':'首狩り','skill.hit_and_away':'戦死後、次の手札へ',
- 'skill.immovable_formation_2':'防御支援','skill.army_attack_1':'味方全員のATK +1',
- 'skill.army_saint_2':'味方全員の攻守 +2','skill.army_defense_1':'味方全員のDEF +1','skill.battle_start_damage_all_1':'全体ダメージ1'
+ ...LEGEND_SKILLS,'skill.mercenary':'傭兵・使い捨て','skill.shatter_2':'破砕（相手のDEF −2）',
+ 'skill.flying':'飛行',
+ 'skill.army_attack_1':'味方全員のATK +1',
+ 'skill.army_defense_1':'味方全員のDEF +1'
 };
 function skillLabel(u){
  const skills=u.skills.map(s=>skillNames[s]||(/^skill\.ranged_shot_\d+$/.test(s)?'射撃'+s.split('_').pop():''));
@@ -4730,7 +4753,8 @@ function drawHand(){
   const c=game.card(game.s.cards[id].def),category=cardCategory(c),issue=effectIssue(id,c);
   const action=c.unit?'配置':issue?p.usedEffects?.includes(c.effect)?'使用済':'対象なし':'使用';
   const mana=c.unit&&catalog.units[c.unit].mana;
-  const tip=game.deploymentLabel(c)||(c.id===TRADE||c.id===ORDER_CARD?c.text:c.effect?[c.text,issue].filter(Boolean).join('\n'):mana?`配置中は${mana}Mを使用します。現在の空きは${game.economy(viewer).freeMana}Mです。`:'');
+  const ability=c.unit&&legendSkillName(catalog.units[c.unit]);
+  const tip=[ability,game.deploymentLabel(c)].filter(Boolean).join('\n')||(c.id===TRADE||c.id===ORDER_CARD?c.text:c.effect?[c.text,issue].filter(Boolean).join('\n'):mana?`配置中は${mana}Mを使用します。現在の空きは${game.economy(viewer).freeMana}Mです。`:'');
   return `<article class="playing-card category-${category.id} ${mode?.card===id?'chosen':''}" data-card="${id}" data-category="${category.id}" tabindex="0" role="group" aria-label="手札 ${esc(c.name)}・${category.label}" ${tip?`title="${esc(tip)}"`:''}>
    <div class="card-picture"><img src="${asset(c.art)}" alt="${esc(c.name)}のイラスト" loading="lazy"></div>
    <div class="card-top"><strong>${c.effect==='summon'?'カランビット<br>ウォリアの召喚':esc(c.name)}</strong></div><span class="card-category">${icon(category.icon)}${category.label}</span>
@@ -4767,7 +4791,7 @@ function showShop(category='all',query='',restoreScroll=null){
   </div>
   <div class="filter-bar" id="tier-filters">
    ${tiers.map(([v,l])=>`<button data-tier="${v}">${l}</button>`).join('')}
-   <input id="shop-search" type="search" placeholder="カードを検索" aria-label="カードを検索" value="${esc(search)}">
+   <input id="shop-search" type="search" placeholder="カード名・技名を検索" aria-label="カード名・技名を検索" value="${esc(search)}">
   </div>
   <div class="filter-bar" id="terrain-filters">${terrains.map(([v,l])=>`<button data-terrain="${v}">${l}</button>`).join('')}</div>
   <p class="shop-rule" id="shop-rule"></p>
@@ -4805,7 +4829,7 @@ function drawShopGrid(){
  $('#shop-rule').textContent=actions?routes+basic:filterCategory==='unit'?mana:mana+basic;
  const offers=all
   .filter(({c,info})=>filterTier==='all'||(filterTier==='available'&&info.ok&&!locked())||(c.legend?'legend':String(c.tier))===filterTier)
-  .filter(({c})=>(filterCategory==='all'||cardCategory(c).id===filterCategory)&&(filterTerrain==='all'||cardUsesTerrain(c,filterTerrain))&&c.name.includes(search))
+  .filter(({c})=>(filterCategory==='all'||cardCategory(c).id===filterCategory)&&(filterTerrain==='all'||cardUsesTerrain(c,filterTerrain))&&(c.name.includes(search)||legendSkillName(catalog.units[c.unit]).includes(search)))
   .sort((a,b)=>Number(b.info.ok)-Number(a.info.ok)||Number(b.info.unlocked)-Number(a.info.unlocked)||a.c.gold-b.c.gold);
  $('#shop-grid').innerHTML=offers.map(({c,info})=>{
   const u=c.unit?catalog.units[c.unit]:null,category=cardCategory(c);
@@ -4817,7 +4841,7 @@ function drawShopGrid(){
     <div class="offer-badges">${cardStats(c)}</div><h3>${esc(c.name)}</h3>
    </div>
    <div class="offer-content">
-    <div class="offer-stats">${stats}</div><p>${esc(u?.text||c.text)}</p>
+    <div class="offer-stats">${stats}</div><p>${skillDescription(u,u?.text||c.text,esc)}</p>
     <div class="condition">${esc(info.condition)}${game.deploymentLabel(c)?'<br>'+esc(game.deploymentLabel(c)):''}</div>
     <div class="purchase-reason">${info.ok?locked()?'現在は購入できません':'購入できます':esc(info.reasons.join(' / '))}</div>
     <button data-buy="${c.id}" ${!info.ok||locked()?'disabled':''} aria-label="${esc(c.name)}を購入">${c.gold} Gold <span>+ 1 AP${c.mana?' / 要空き '+c.mana+'M':''}</span></button>
@@ -4963,10 +4987,10 @@ function showCard(id,unit=null){
  if(fromShop)shopScroll=$('#modal').scrollTop;
  const c=game.card(id),u=unit?game.unitDef(unit):c.unit?catalog.units[c.unit]:null;
  modalType=fromShop?'shop-detail':'card';
- modal(c.name,tierLabel(c),`<div class="card-detail category-${cardCategory(c).id}"><img src="${asset(c.art)}" alt="${esc(c.name)}のイラスト"><div class="prose">${u?`<div class="detail-stats">${[['BP',u.bp+(unit?.growth||0)],['攻撃',u.atk],['防御',u.def],['移動',u.move]].map(([s,v])=>`<div>${s}<b>${v}</b></div>`).join('')}</div>${weakLabel(unit)}<p>${esc(u.text||'固有能力なし。')}</p><p>維持費 ${u.gold} Gold / 配置中の使用枠 ${u.mana}M<br>配置したターンは移動不可。${u.skills.includes('skill.hit_and_away')?'':'撃破されるとカードは捨て札へ戻ります。'}</p>`:`<p>${esc(c.text)}</p><p>使用 0 AP。${c.effect?(c.limit?'初期分を含め同名'+c.limit+'枚まで。':'購入枚数の上限なし。')+'使用は同名につき毎ターン1回。':'購入枚数と使用回数に制限はありません。'}</p>`}${game.deploymentLabel(c)?'<p>'+esc(game.deploymentLabel(c))+'</p>':''}<h3>購入条件</h3><p>${esc(game.purchaseInfo(viewer,id).condition)}<br>${c.gold} Gold ＋ 1 AP${c.mana?`<br>購入に空きマナ ${c.mana}M が必要（現在 ${game.economy(viewer).freeMana}M）。購入時は枠を使いません。`:''}</p></div></div>`,'<span>デッキ循環と、領土の組み合わせを考えましょう。</span><button data-action="close">'+(fromShop?'市場に戻る':'閉じる')+'</button>',true);
+ modal(c.name,tierLabel(c),`<div class="card-detail category-${cardCategory(c).id}"><img src="${asset(c.art)}" alt="${esc(c.name)}のイラスト"><div class="prose">${u?`<div class="detail-stats">${[['BP',u.bp+(unit?.growth||0)],['攻撃',u.atk],['防御',u.def],['移動',u.move]].map(([s,v])=>`<div>${s}<b>${v}</b></div>`).join('')}</div>${weakLabel(unit)}<p>${skillDescription(u,u.text||'固有能力なし。',esc)}</p><p>維持費 ${u.gold} Gold / 配置中の使用枠 ${u.mana}M<br>配置したターンは移動不可。${u.skills.includes('skill.hit_and_away')?'':'撃破されるとカードは捨て札へ戻ります。'}</p>`:`<p>${esc(c.text)}</p><p>使用 0 AP。${c.effect?(c.limit?'初期分を含め同名'+c.limit+'枚まで。':'購入枚数の上限なし。')+'使用は同名につき毎ターン1回。':'購入枚数と使用回数に制限はありません。'}</p>`}${game.deploymentLabel(c)?'<p>'+esc(game.deploymentLabel(c))+'</p>':''}<h3>購入条件</h3><p>${esc(game.purchaseInfo(viewer,id).condition)}<br>${c.gold} Gold ＋ 1 AP${c.mana?`<br>購入に空きマナ ${c.mana}M が必要（現在 ${game.economy(viewer).freeMana}M）。購入時は枠を使いません。`:''}</p></div></div>`,'<span>デッキ循環と、領土の組み合わせを考えましょう。</span><button data-action="close">'+(fromShop?'市場に戻る':'閉じる')+'</button>',true);
  $('#modal').scrollTop=0;
 }
-function showMenu(){if(online)return showNetwork();modalType='menu';modal('対局メニュー','MATCH SETTINGS · 地形＋拠点配置版 v2.20.0',`<div class="menu-grid"><button data-net="menu">ネット対戦<small>主催・参加・前回の対局を再開</small></button><button data-action="new-game">新しい対局<small>シードを指定して、新しい戦場を作ります。</small></button><button data-action="export">対局をファイルに保存<small>ブラウザを変えても続きから遊べるJSON形式。</small></button><label class="file-label">保存した対局を読み込む<small>このブラウザ版から書き出したJSONを選択。</small><input id="import-save" type="file" accept="application/json,.json"></label><button data-action="rules">説明書<small>序盤の進め方・戦闘・内政・ネット対戦</small></button><button data-book="cards">カード図鑑<small>購入条件・能力・維持費</small></button><button data-book="buildings">建築物図鑑<small>対応地形・増築・関連カード</small></button><button data-action="title">タイトルへ戻る<small>この対局は「AIと対戦」から再開できます。</small></button></div><p class="note">地形数 / 上限：${esc(terrainStatus(game.s.tiles).summary)}<br>シード ${game.s.seed} / 第${game.turn}ターン<br>${storageOK?'操作ごとにこのブラウザへ自動保存しています。':'自動保存を利用できません。ファイルへの保存を使ってください。'}</p>`,'',true);}
+function showMenu(){if(online)return showNetwork();modalType='menu';modal('対局メニュー','MATCH SETTINGS · 地形＋拠点配置版 v2.20.1',`<div class="menu-grid"><button data-net="menu">ネット対戦<small>主催・参加・前回の対局を再開</small></button><button data-action="new-game">新しい対局<small>シードを指定して、新しい戦場を作ります。</small></button><button data-action="export">対局をファイルに保存<small>ブラウザを変えても続きから遊べるJSON形式。</small></button><label class="file-label">保存した対局を読み込む<small>このブラウザ版から書き出したJSONを選択。</small><input id="import-save" type="file" accept="application/json,.json"></label><button data-action="rules">説明書<small>序盤の進め方・戦闘・内政・ネット対戦</small></button><button data-book="cards">カード図鑑<small>購入条件・能力・維持費</small></button><button data-book="buildings">建築物図鑑<small>対応地形・増築・関連カード</small></button><button data-action="title">タイトルへ戻る<small>この対局は「AIと対戦」から再開できます。</small></button></div><p class="note">地形数 / 上限：${esc(terrainStatus(game.s.tiles).summary)}<br>シード ${game.s.seed} / 第${game.turn}ターン<br>${storageOK?'操作ごとにこのブラウザへ自動保存しています。':'自動保存を利用できません。ファイルへの保存を使ってください。'}</p>`,'',true);}
 function showNewGame(){if(online)return showNetwork();modalType='new';modal('新しい戦場を開く','NEW CAMPAIGN',`${hasMatch?'<div class="prose"><p>開始すると現在の対局は上書きされます。残しておく場合は対局メニューからファイルに保存してください。</p></div>':''}<label class="seed-field">対戦形式<select id="match-mode" aria-label="対戦形式"><option value="ai">AIと対戦</option><option value="local">対人戦（同じPCで交代操作）</option></select></label>${playerPicker('player-count')}<label class="seed-field">マップのシード<input id="seed" type="number" min="0" max="4294967295" value="${Date.now()%4294967296}" aria-label="マップのシード"></label><p class="note">各軍とも宮殿に剣兵1体で開始します。AI戦の人数にはあなたも含みます。</p>`,`<button data-action="${onTitle()?(hasMatch?'title-ai':'close'):'menu'}">戻る</button><button class="gold-button" data-action="start-new">この戦場で始める</button>`,true);}
 async function previewBattles(){
  if(busy)return;
